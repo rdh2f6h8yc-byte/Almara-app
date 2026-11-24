@@ -108,6 +108,39 @@ window.Nube = (() => {
     document.body.appendChild(b);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bandaVer); else setTimeout(bandaVer);
+  // ---------- Deslizar desde el borde izquierdo para volver atrás (en la app instalada) ----------
+  function atras() {
+    const vis = e => e && !e.hidden && e.offsetParent !== null;
+    const velos = [...document.querySelectorAll(".velo.on")]; // 1) una hoja abierta: se cierra
+    if (velos.length) { velos[velos.length - 1].classList.remove("on"); return; }
+    const x3d = document.querySelector(".v3d .v3d-x"); if (vis(x3d)) { x3d.click(); return; } // 2) vista 3D
+    const v = [...document.querySelectorAll('[data-pa="volver"]')].find(vis); if (v) { v.click(); return; } // 3) «‹ Presupuestos»
+    const b = document.getElementById("bAtras") || document.getElementById("bInicio"); if (vis(b)) { b.click(); return; } // 4) botón ‹/⌂ de la pantalla
+    if (location.pathname !== "/" && location.pathname !== "/index.html") location.href = "/"; // 5) al inicio
+  }
+  (() => {
+    const app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    if (!app || window.ALMARA_SIN_GESTO) return; // en Safari normal ya existe su propio gesto
+    let x0 = 0, y0 = 0, dx = 0, on = false, ind = null;
+    const pinta = (d, listo) => {
+      if (!ind) { ind = document.createElement("div"); ind.style.cssText = "position:fixed;z-index:10000;left:-46px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#0B1F3A;color:#fff;font:700 26px/42px -apple-system,Helvetica,Arial,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;transition:background .15s"; ind.textContent = "‹"; document.body.appendChild(ind); }
+      ind.style.transform = "translateX(" + Math.min(d, 90) + "px)"; ind.style.background = listo ? "#1E88E5" : "#0B1F3A";
+    };
+    const quita = () => { if (ind) { ind.remove(); ind = null; } on = false; };
+    document.addEventListener("touchstart", e => {
+      const t = e.touches[0]; on = false;
+      if (e.touches.length !== 1 || t.clientX > 24) return;
+      if (e.target.closest && e.target.closest("#lienzo,svg,canvas,.v3d,[data-sin-gesto]")) return; // dibujar en el plano no cuenta
+      x0 = t.clientX; y0 = t.clientY; dx = 0; on = true;
+    }, { passive: true });
+    document.addEventListener("touchmove", e => {
+      if (!on) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = Math.abs(t.clientY - y0);
+      if (dy > 40 && dy > dx) { quita(); return; }
+      if (dx > 10) pinta(dx, dx > 70);
+    }, { passive: true });
+    document.addEventListener("touchend", () => { if (!on) return; const ok = dx > 70; quita(); if (ok) atras(); });
+    document.addEventListener("touchcancel", quita);
+  })();
   function salir() {
     sessionStorage.removeItem("almara-ver");
     const s = sesion();
@@ -247,6 +280,6 @@ window.Nube = (() => {
     return r.json();
   }
   return { perfil, cargarPerfil, esAdmin, esTecnico, serie, ver, verComo, soloAdmin, equipo, datosEquipo, yo: () => sesion() && sesion().user.id,
-    api, funcion, rpcPublica, configurado, sesion, entrar, salir, requerir, marcar, sincronizar, subirFoto, bajarFoto, borrarFoto, reintentarFotos,
+    atras, api, funcion, rpcPublica, configurado, sesion, entrar, salir, requerir, marcar, sincronizar, subirFoto, bajarFoto, borrarFoto, reintentarFotos,
     clientes, estado: () => est, CLAVES };
 })();
