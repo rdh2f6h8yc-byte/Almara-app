@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-24",
+  "actualizado": "2026-11-25",
   "empresas": [
     {
       "id": "llamas-y-yurtas",
@@ -367,7 +367,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": ""
+      "notas": "Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "cal-crispi",
@@ -383,7 +383,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Está en el pueblo, no en una masía aislada. El Diari de Tarragona (agosto 2020) documentó saturación de red en Prades en temporada alta; no se ha verificado el estado en 2026."
+      "notas": "Está en el pueblo, no en una masía aislada. El Diari de Tarragona (agosto 2020) documentó saturación de red en Prades en temporada alta; no se ha verificado el estado en 2026. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "camins-del-priorat",
@@ -399,7 +399,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Está en núcleo urbano (Carrer Taleca, 4). Prioridad menor que las fincas aisladas."
+      "notas": "Está en núcleo urbano (Carrer Taleca, 4). Prioridad menor que las fincas aisladas. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "ca-la-pubilla",
@@ -431,7 +431,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Están en el pueblo (C. Algars, 7) y la web ya anuncia «WIFI gratuito». No afirmar que no hay fibra."
+      "notas": "Están en el pueblo (C. Algars, 7) y la web ya anuncia «WIFI gratuito». No afirmar que no hay fibra. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "camping-terra-alta",
@@ -447,7 +447,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Interesado",
       "fechaContacto": "2026-11-18",
-      "notas": "Directorios de cámpings mencionan WiFi; no afirmar que no tienen conexión. Correo y teléfono publicados en el listado oficial de terra-alta.org. 19/11/2026: respondió «podríamos valorarlo, es una de las cosas que estamos mirando de mejorar». Llamar al 673 450 651 para ver la instalación. 19/11/2026: enviada respuesta proponiendo visita gratuita para presupuesto; se les pregunta conexión actual y nº de parcelas/bungalows. 19/11/2026: horario 9–13 h y 14–19 h. Ahora tienen antena receptora y repetidores; deben cubrir ~25 alojamientos y 27 parcelas; falla todo el lado oeste y la parte de arriba va justa. 19/11/2026: se les confirma visita la semana del 23/11 por la mañana; llamar el día antes (673 450 651) para fijar día y hora. 23/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita de esta semana. 24/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita."
+      "notas": "Directorios de cámpings mencionan WiFi; no afirmar que no tienen conexión. Correo y teléfono publicados en el listado oficial de terra-alta.org. 19/11/2026: respondió «podríamos valorarlo, es una de las cosas que estamos mirando de mejorar». Llamar al 673 450 651 para ver la instalación. 19/11/2026: enviada respuesta proponiendo visita gratuita para presupuesto; se les pregunta conexión actual y nº de parcelas/bungalows. 19/11/2026: horario 9–13 h y 14–19 h. Ahora tienen antena receptora y repetidores; deben cubrir ~25 alojamientos y 27 parcelas; falla todo el lado oeste y la parte de arriba va justa. 19/11/2026: se les confirma visita la semana del 23/11 por la mañana; llamar el día antes (673 450 651) para fijar día y hora. 23/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita de esta semana. 24/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita. 25/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita."
     },
     {
       "id": "celler-masroig",
@@ -463,7 +463,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Sede en el pueblo (Passeig de l'arbre, 3). La web no denuncia problemas de red."
+      "notas": "Sede en el pueblo (Passeig de l'arbre, 3). La web no denuncia problemas de red. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "unifamiliar-sant-jordi",
@@ -479,7 +479,7 @@
       "servicio": "ICT y cableado de obra nueva",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural."
+      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "promociones-espejo",
@@ -495,7 +495,7 @@
       "servicio": "ICT y telecomunicaciones de promoción",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural."
+      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "constecnia",
@@ -511,7 +511,7 @@
       "servicio": "Subcontratación ICT y redes de obra",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural."
+      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "promysa",
@@ -527,7 +527,7 @@
       "servicio": "ICT para promociones en curso",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural."
+      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "home-project-arquitectura",
@@ -543,7 +543,7 @@
       "servicio": "ICT de la promoción y colaboración con el estudio",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. El correo pinalbertgolf@gmail.com está publicado en la página de RL37 Cambrils Port."
+      "notas": "Segmento original: Constructora (lista de Tarragona). El esquema solo admite Rural o Naves y polígonos; se ha colocado aquí por ser obra/empresa, no turismo rural. El correo pinalbertgolf@gmail.com está publicado en la página de RL37 Cambrils Port. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "marina-cambrils",
@@ -559,7 +559,7 @@
       "servicio": "WiFi profesional, racks y CCTV (aprovechar el cierre de temporada)",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Empresa (lista de Tarragona). Hotel urbano, no turismo rural ni nave. La web ya anuncia WiFi gratuito; el encaje es una mejora profesional y la videovigilancia durante el cierre."
+      "notas": "Segmento original: Empresa (lista de Tarragona). Hotel urbano, no turismo rural ni nave. La web ya anuncia WiFi gratuito; el encaje es una mejora profesional y la videovigilancia durante el cierre. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "bb-hotel-tarragona-reus",
@@ -575,7 +575,7 @@
       "servicio": "WiFi profesional, racks y CCTV para hotel de nueva apertura",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Segmento original: Empresa (lista de Tarragona). Hotel urbano, no turismo rural ni nave. La web ya anuncia Wi-Fi de alta velocidad."
+      "notas": "Segmento original: Empresa (lista de Tarragona). Hotel urbano, no turismo rural ni nave. La web ya anuncia Wi-Fi de alta velocidad. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "hotel-del-pallol",
@@ -607,7 +607,7 @@
       "servicio": "Cableado estructurado, racks, WiFi profesional y CCTV de la nave",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "También figuraba en la lista de empresas de Tarragona. Onilsa es la constructora; el operador final de la nave no está nombrado en la ficha pública."
+      "notas": "También figuraba en la lista de empresas de Tarragona. Onilsa es la constructora; el operador final de la nave no está nombrado en la ficha pública. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "vies-tendals",
@@ -623,7 +623,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": ""
+      "notas": "Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "agrofuser",
@@ -639,7 +639,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "El correo no aparece en su web; sí en el directorio oficial del Polígon l'Oriola (listado sectorial 2023), que puede estar desactualizado. Conviene confirmar el destinatario."
+      "notas": "El correo no aparece en su web; sí en el directorio oficial del Polígon l'Oriola (listado sectorial 2023), que puede estar desactualizado. Conviene confirmar el destinatario. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "global-talke",
@@ -655,7 +655,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "Aparecía también en la lista de empresas de Tarragona. El encaje es el respaldo y las redes de una nave nueva, no un déficit documentado de cobertura."
+      "notas": "Aparecía también en la lista de empresas de Tarragona. El encaje es el respaldo y las redes de una nave nueva, no un déficit documentado de cobertura. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "prefabricats-pujol",
@@ -671,7 +671,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "El correo publicado es de atención al cliente: puede no ser el canal de facilities. Se cuenta como lead de Lleida (sede en Mollerussa)."
+      "notas": "El correo publicado es de atención al cliente: puede no ser el canal de facilities. Se cuenta como lead de Lleida (sede en Mollerussa). Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "comercial-p-serra",
@@ -687,7 +687,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-18",
-      "notas": "No está dentro del polígono, sino junto a él. También está publicado comandes@comercialpserra.es; para un primer contacto es mejor informacio@."
+      "notas": "No está dentro del polígono, sino junto a él. También está publicado comandes@comercialpserra.es; para un primer contacto es mejor informacio@. Seguimiento en borrador 2026-11-25."
     },
     {
       "id": "turrones-roig",
@@ -2207,7 +2207,7 @@
       "servicio": "ICT y telecomunicaciones de obra",
       "estado": "Interesado",
       "fechaContacto": "2026-11-24",
-      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 24/11/2026: respondió Maica Fassi (Administrativa Comercial, desde info@egein.com): pide más información por correo para trasladarla al departamento correspondiente. Respuesta en borrador 2026-11-24. Sede en Celrà (Girona), tel. 972 494 214."
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 24/11/2026: respondió Maica Fassi (Administrativa Comercial, desde info@egein.com): pide más información por correo para trasladarla al departamento correspondiente. Respuesta en borrador 2026-11-24. Sede en Celrà (Girona), tel. 972 494 214. 25/11/2026: Alin envió la respuesta con la información el 24/11 (10:36). Pendiente de que lo valore su departamento."
     },
     {
       "id": "neofluid",
@@ -2221,9 +2221,9 @@
       "telefono": "",
       "motivo": "Traslado a una nueva nave en Manresa a principios de 2026.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Contactado",
+      "estado": "Descartado",
       "fechaContacto": "2026-11-24",
-      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 25/11/2026: rebote definitivo del 24/11: el servidor de neofluid.com bloquea el mensaje (Delivery Status Notification: Failure). Si se quiere recuperar, solo por teléfono."
     },
     {
       "id": "p3-abrera",
@@ -2253,9 +2253,9 @@
       "telefono": "",
       "motivo": "Reforma de una nave logística de 21.000 m² en Abrera.",
       "servicio": "ICT y telecomunicaciones de obra",
-      "estado": "Contactado",
+      "estado": "Descartado",
       "fechaContacto": "2026-11-24",
-      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 25/11/2026: rebote definitivo del 24/11: el servidor rechaza el correo de info@cubic33group.com (grupo que solo acepta remitentes de su organización). Si se quiere recuperar, solo por teléfono."
     },
     {
       "id": "la-secre",
@@ -2317,9 +2317,9 @@
       "telefono": "",
       "motivo": "Ònix Residencial: casas unifamiliares de obra nueva en Balaguer.",
       "servicio": "ICT y telecomunicaciones de obra",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "sorigue-inmobiliaria",
@@ -2333,9 +2333,9 @@
       "telefono": "973 230 100",
       "motivo": "Edificio de 22 viviendas en el Carrer Alcalde Pujol, 10 (Lleida).",
       "servicio": "ICT y telecomunicaciones de obra",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "borges-tarrega",
@@ -2349,9 +2349,9 @@
       "telefono": "973 501 212",
       "motivo": "Ampliación de su fábrica de aceites de oliva y semillas en Tàrrega (marzo 2025).",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "miwon-manresa",
@@ -2365,9 +2365,9 @@
       "telefono": "",
       "motivo": "Nueva planta de producción en Manresa inaugurada en marzo de 2025 (9 M€).",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "vidaltech",
@@ -2381,9 +2381,9 @@
       "telefono": "938 735 537",
       "motivo": "Inversión de 4 M€ en una nueva nave y ampliación de plantilla.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "mas-torrenova",
@@ -2413,9 +2413,9 @@
       "telefono": "",
       "motivo": "Masía aislada en el Camí de Casafort, fuera del núcleo.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Contactado",
+      "estado": "Descartado",
       "fechaContacto": "2026-11-24",
-      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 25/11/2026: rebote definitivo del 24/11: dirección info@casafort.cat no encontrada (550). Si se quiere recuperar, solo por teléfono."
     },
     {
       "id": "mas-de-cabossa",
@@ -2445,9 +2445,9 @@
       "telefono": "664 368 971",
       "motivo": "Masía de turismo rural en Querol, sin número urbano.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "cal-parines",
@@ -2461,9 +2461,9 @@
       "telefono": "977 620 262",
       "motivo": "Alojamiento de turismo rural en Vilabella.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "cal-vibo",
@@ -2477,9 +2477,9 @@
       "telefono": "670 895 768",
       "motivo": "Casa rural en Vilabella.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "convent-sant-llorenc",
@@ -2493,9 +2493,9 @@
       "telefono": "688 301 328",
       "motivo": "Alojamiento rural en un edificio histórico en Vila-rodona.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "muma-casa-rural",
@@ -2509,9 +2509,9 @@
       "telefono": "",
       "motivo": "Casa rural rodeada de bosque, viñedos y olivos a 3 km del mar.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "casa-cusa",
@@ -2525,9 +2525,9 @@
       "telefono": "637 535 656",
       "motivo": "Casa marcada como «aislada», en la carretera de Buda km 3.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "casa-lo-vivet",
@@ -2541,9 +2541,9 @@
       "telefono": "977 480 740",
       "motivo": "Casa rural en la TV-340 km 18,5, con granja, piscina y WiFi.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "casa-gran-rasquera",
@@ -2557,9 +2557,9 @@
       "telefono": "",
       "motivo": "Casa rural «aislada» con actividades, piscina y capacidad para grupos.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "mas-de-manxol",
@@ -2573,9 +2573,9 @@
       "telefono": "690 849 296",
       "motivo": "Masía y bodega en la Ctra. Perelló–Rasquera km 9,5, con WiFi.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "mas-del-fangaro",
@@ -2589,9 +2589,9 @@
       "telefono": "",
       "motivo": "Agroturismo en Benifallet, junto al Ebro y a la entrada de los Ports.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "hostal-dels-frares",
@@ -2749,9 +2749,9 @@
       "telefono": "934 910 450",
       "motivo": "Prevé ampliar sus instalaciones en Vilanova para atender más pedidos (nuevo buque eléctrico).",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "destilerias-mg",
@@ -2765,9 +2765,9 @@
       "telefono": "938 148 000",
       "motivo": "Construcción de una nueva destilería en Vilanova i la Geltrú.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "aitasa",
@@ -2781,9 +2781,9 @@
       "telefono": "977 556 000",
       "motivo": "Segunda fase de la estación de regeneración, operativa a inicios de 2026 (+50 % de capacidad).",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "afepasa",
@@ -2797,9 +2797,9 @@
       "telefono": "977 524 650",
       "motivo": "Nueva planta de 5.000 m² en Constantí (11 M€, +20 % de producción).",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "maschiopack",
@@ -2813,9 +2813,9 @@
       "telefono": "977 524 318",
       "motivo": "Inversión de 6 M€ para una segunda línea de producción en Constantí.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-25",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-25 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "farcinox",
@@ -3584,6 +3584,166 @@
       "estado": "Sin contactar",
       "fechaContacto": "",
       "notas": "24/11/2026: Llamar. Su web no publica correo genérico (solo formulario); teléfono +34 93 877 1314. Multinacional: preguntar por facilities/IT."
+    },
+    {
+      "id": "camping-gran-sol",
+      "nombre": "Camping Gran Sol",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Montferrer (La Seu d'Urgell)",
+      "comarca": "Alt Urgell",
+      "web": "https://www.campinggransol.cat",
+      "email": "info@campinggransol.cat",
+      "telefono": "973 351 332",
+      "motivo": "Su web indica el WiFi como «Wifi zone» (zona WiFi), no en todo el camping; a 3 km de La Seu d'Urgell en la N-260.",
+      "servicio": "Starlink desde 175 € + WiFi mesh exterior",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25."
+    },
+    {
+      "id": "masia-cal-marti",
+      "nombre": "Masia Cal Martí",
+      "segmento": "Rural",
+      "provincia": "Tarragona",
+      "localidad": "El Pla de Manlleu (Aiguamúrcia)",
+      "comarca": "Alt Camp",
+      "web": "https://masiacalmarti.cat",
+      "email": "info@masiacalmarti.cat",
+      "telefono": "660 139 692",
+      "motivo": "Masía para 12 personas entre viñedos a más de 500 m de altitud, con piscina exterior entre viñas: WiFi exterior y conexión para grupo.",
+      "servicio": "Starlink desde 175 € + WiFi mesh",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25."
+    },
+    {
+      "id": "la-salada-solsones",
+      "nombre": "La Salada Turisme Rural",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Alt Solsonès (a 13 km de Solsona)",
+      "comarca": "Solsonès",
+      "web": "https://www.lasalada.net",
+      "email": "lasalada@lasalada.net",
+      "telefono": "973 483 244 / 616 968 211",
+      "motivo": "Cuatro casas independientes a 1.100 m de altitud a 13 km de Solsona; su web no menciona WiFi.",
+      "servicio": "Starlink desde 175 € + WiFi mesh exterior entre casas",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25."
+    },
+    {
+      "id": "casa-ventoldra",
+      "nombre": "Casa Ventoldra",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Solsonès (a 9,5 km de Solsona)",
+      "comarca": "Solsonès",
+      "web": "http://www.casaventoldra.com",
+      "email": "info@casaventoldra.com",
+      "telefono": "608 269 602",
+      "motivo": "Masía de turismo rural a 9,5 km de Solsona rodeada de bosque y campos; su web no menciona WiFi ni internet.",
+      "servicio": "Starlink desde 175 €",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25."
+    },
+    {
+      "id": "masia-can-prat",
+      "nombre": "Masia Can Prat",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Canalda (Odèn)",
+      "comarca": "Solsonès",
+      "web": "https://www.masiacanprat.cat",
+      "email": "info@masiacanprat.cat",
+      "telefono": "621 201 556",
+      "motivo": "Masía en Canalda, a 28 km de Solsona, con acceso entre bosques; su web no menciona WiFi ni internet.",
+      "servicio": "Starlink desde 175 €",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25."
+    },
+    {
+      "id": "aicrag",
+      "nombre": "Recanvis Aicrag",
+      "segmento": "Naves y polígonos",
+      "provincia": "Tarragona",
+      "localidad": "Tarragona",
+      "comarca": "Tarragonès",
+      "web": "https://aicrag.com",
+      "email": "info@aicrag.com",
+      "telefono": "977 548 809",
+      "motivo": "Nueva sede corporativa y nave en Tarragona (obra finalizada 2026, unos 12.000 m² con almacén inteligente según la prensa del sector); 17 delegaciones.",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25. Sede actual: Pol. Ind. Francolí, parcela 14, nave 17."
+    },
+    {
+      "id": "frontmatec-aira",
+      "nombre": "Frontmatec AiRA",
+      "segmento": "Naves y polígonos",
+      "provincia": "Barcelona",
+      "localidad": "Cardona",
+      "comarca": "Bages",
+      "web": "https://www.frontmatec.com",
+      "email": "aira@airarobotica.es",
+      "telefono": "938 684 970",
+      "motivo": "Inauguró en junio de 2026 una nueva planta de producción e I+D en Cardona (robótica para la industria cárnica).",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25. Correo publicado en la página de contacto de frontmatec.com (AiRA Robotics, Parc 7, Cardona)."
+    },
+    {
+      "id": "corporacion-everest-pidec",
+      "nombre": "Corporación Everest (Planta Intercomarcal d'Economia Circular)",
+      "segmento": "Naves y polígonos",
+      "provincia": "Tarragona",
+      "localidad": "Camp de Tarragona (a 10 min de Tarragona y Reus)",
+      "comarca": "Tarragonès / Baix Camp",
+      "web": "https://corpeverest.com",
+      "email": "comercial@corpeverest.com",
+      "telefono": "937 119 911",
+      "motivo": "Prepara una nueva planta de recepción y transferencia de residuos en una parcela de 11.678 m² cerca de Tarragona y Reus (La Ciutat, 18/11/2026).",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-25. Sede en Sant Adrià de Besòs."
+    },
+    {
+      "id": "ambulancies-egara-reus",
+      "nombre": "Ambulàncies Egara (base de Reus)",
+      "segmento": "Naves y polígonos",
+      "provincia": "Tarragona",
+      "localidad": "Reus",
+      "comarca": "Baix Camp",
+      "web": "https://ambuegara.com",
+      "email": "",
+      "telefono": "937 339 696",
+      "motivo": "Reformará su base operativa de Reus (antigua nave de Torrons Virginias), presupuesto de 270.000 € (Diari de Tarragona, 29/10/2026).",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Sin contactar",
+      "fechaContacto": "",
+      "notas": "Llamar. Sin correo genérico publicado en su web (solo formulario). Teléfono de atención al cliente 93 733 96 96 (sede en Terrassa)."
+    },
+    {
+      "id": "saint-gobain-sekurit-arboc",
+      "nombre": "Saint-Gobain Sekurit (planta de L'Arboç)",
+      "segmento": "Naves y polígonos",
+      "provincia": "Tarragona",
+      "localidad": "L'Arboç",
+      "comarca": "Baix Penedès",
+      "web": "https://www.saint-gobain-sekurit.com",
+      "email": "",
+      "telefono": "",
+      "motivo": "Traslada la actividad de su planta Devisa del Vendrell a las instalaciones de L'Arboç (anunciado en octubre de 2026): ampliación de líneas y red en planta.",
+      "servicio": "Redes/WiFi industrial/CCTV",
+      "estado": "Sin contactar",
+      "fechaContacto": "",
+      "notas": "Llamar. Sin correo ni teléfono genérico en su web; dirección Ctra. N-340 km 1199, L'Arboç. Muy cerca de Calafell: valorar visita o contacto por LinkedIn/compras."
     }
   ]
 }
