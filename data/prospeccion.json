@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-25",
+  "actualizado": "2026-11-26",
   "empresas": [
     {
       "id": "llamas-y-yurtas",
@@ -447,7 +447,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Interesado",
       "fechaContacto": "2026-11-18",
-      "notas": "Directorios de cámpings mencionan WiFi; no afirmar que no tienen conexión. Correo y teléfono publicados en el listado oficial de terra-alta.org. 19/11/2026: respondió «podríamos valorarlo, es una de las cosas que estamos mirando de mejorar». Llamar al 673 450 651 para ver la instalación. 19/11/2026: enviada respuesta proponiendo visita gratuita para presupuesto; se les pregunta conexión actual y nº de parcelas/bungalows. 19/11/2026: horario 9–13 h y 14–19 h. Ahora tienen antena receptora y repetidores; deben cubrir ~25 alojamientos y 27 parcelas; falla todo el lado oeste y la parte de arriba va justa. 19/11/2026: se les confirma visita la semana del 23/11 por la mañana; llamar el día antes (673 450 651) para fijar día y hora. 23/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita de esta semana. 24/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita. 25/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita."
+      "notas": "Directorios de cámpings mencionan WiFi; no afirmar que no tienen conexión. Correo y teléfono publicados en el listado oficial de terra-alta.org. 19/11/2026: respondió «podríamos valorarlo, es una de las cosas que estamos mirando de mejorar». Llamar al 673 450 651 para ver la instalación. 19/11/2026: enviada respuesta proponiendo visita gratuita para presupuesto; se les pregunta conexión actual y nº de parcelas/bungalows. 19/11/2026: horario 9–13 h y 14–19 h. Ahora tienen antena receptora y repetidores; deben cubrir ~25 alojamientos y 27 parcelas; falla todo el lado oeste y la parte de arriba va justa. 19/11/2026: se les confirma visita la semana del 23/11 por la mañana; llamar el día antes (673 450 651) para fijar día y hora. 23/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita de esta semana. 24/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita. 25/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita. 26/11/2026: sin mensajes nuevos; pendiente llamar al 673 450 651 para fijar la visita."
     },
     {
       "id": "celler-masroig",
@@ -703,7 +703,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Su web propia no respondió en la investigación; correo, teléfono y dirección salen del directorio municipal oficial. Conviene confirmar que el correo sigue activo. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Su web propia no respondió en la investigación; correo, teléfono y dirección salen del directorio municipal oficial. Conviene confirmar que el correo sigue activo. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "jove-balasch",
@@ -719,7 +719,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "La web jovebalasch.com no respondió en la investigación; los datos salen del directorio municipal oficial. Confirmar que el correo sigue vigente. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "La web jovebalasch.com no respondió en la investigación; los datos salen del directorio municipal oficial. Confirmar que el correo sigue vigente. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "marbres-vilalta",
@@ -735,7 +735,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Correo y teléfono publicados en el directorio municipal oficial; no se ha localizado una web propia. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Correo y teléfono publicados en el directorio municipal oficial; no se ha localizado una web propia. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "disna",
@@ -783,7 +783,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. No hay señal pública de falta de fibra; el encaje es el respaldo y las redes de una nave. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. No hay señal pública de falta de fibra; el encaje es el respaldo y las redes de una nave. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "decoletaje-9002",
@@ -799,7 +799,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "foima",
@@ -815,7 +815,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "sct-straw",
@@ -831,7 +831,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "artesanos-de-envases-reciclados-calvo",
@@ -847,7 +847,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "inenpre",
@@ -863,7 +863,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "aqua-rifer",
@@ -879,7 +879,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Área metropolitana. Sin señal pública de falta de fibra. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "lilla-benissanet",
@@ -1215,7 +1215,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "camping-riba-roja",
@@ -1231,7 +1231,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "lo-maset-de-carmeta",
@@ -1247,7 +1247,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "mas-auguero",
@@ -1263,7 +1263,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "masia-sagues",
@@ -1279,7 +1279,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Ya anuncian WiFi gratuito: enfocar Starlink como mejora o respaldo. Correo del restaurante: masiasagues.info@gmail.com. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Ya anuncian WiFi gratuito: enfocar Starlink como mejora o respaldo. Correo del restaurante: masiasagues.info@gmail.com. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "chemiprats",
@@ -1295,7 +1295,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "El correo publicado es el de Transportes Prats. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "El correo publicado es el de Transportes Prats. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "aqua-resmat",
@@ -1311,7 +1311,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "grup-solucions",
@@ -1327,7 +1327,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "fragrance-science",
@@ -1343,7 +1343,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "hife-la-seu",
@@ -1375,7 +1375,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "mas-de-les-olles",
@@ -1391,7 +1391,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "mas-den-cholvi",
@@ -1407,7 +1407,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "La ficha de catalunya.com indica también carmen@masiacholvi.com. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "La ficha de catalunya.com indica también carmen@masiacholvi.com. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "camping-prades-park",
@@ -1423,7 +1423,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "mas-alsera",
@@ -1439,7 +1439,7 @@
       "servicio": "Starlink desde 175 €",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "vencafesa-tarragona",
@@ -1455,7 +1455,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "Correo y teléfono publicados son los de la sede central de Badalona. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "Correo y teléfono publicados son los de la sede central de Badalona. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "spt-logistic",
@@ -1471,7 +1471,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "grup-boix",
@@ -1487,7 +1487,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "autoflotas",
@@ -1503,7 +1503,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "20/11/2026: correo enviado el 19/11/2026."
+      "notas": "20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "ros-roca",
@@ -1519,7 +1519,7 @@
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
       "estado": "Contactado",
       "fechaContacto": "2026-11-19",
-      "notas": "En la web aparecen también contactos comerciales por zona. 20/11/2026: correo enviado el 19/11/2026."
+      "notas": "En la web aparecen también contactos comerciales por zona. 20/11/2026: correo enviado el 19/11/2026. Seguimiento en borrador 2026-11-26."
     },
     {
       "id": "orri-del-pallars",
@@ -2207,7 +2207,7 @@
       "servicio": "ICT y telecomunicaciones de obra",
       "estado": "Interesado",
       "fechaContacto": "2026-11-24",
-      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 24/11/2026: respondió Maica Fassi (Administrativa Comercial, desde info@egein.com): pide más información por correo para trasladarla al departamento correspondiente. Respuesta en borrador 2026-11-24. Sede en Celrà (Girona), tel. 972 494 214. 25/11/2026: Alin envió la respuesta con la información el 24/11 (10:36). Pendiente de que lo valore su departamento."
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-24 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 24/11/2026: respondió Maica Fassi (Administrativa Comercial, desde info@egein.com): pide más información por correo para trasladarla al departamento correspondiente. Respuesta en borrador 2026-11-24. Sede en Celrà (Girona), tel. 972 494 214. 25/11/2026: Alin envió la respuesta con la información el 24/11 (10:36). Pendiente de que lo valore su departamento. 26/11/2026: sin mensajes nuevos."
     },
     {
       "id": "neofluid",
@@ -2605,9 +2605,9 @@
       "telefono": "615 937 954",
       "motivo": "Masía «aislada» con piscina y capacidad para 14 personas.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "la-premsa-arnes",
@@ -2621,9 +2621,9 @@
       "telefono": "",
       "motivo": "Casa rural en Arnes, a la entrada de los Ports.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "lo-celler-arnes",
@@ -2637,9 +2637,9 @@
       "telefono": "977 435 139",
       "motivo": "Casa rural y bodega en Arnes con WiFi y capacidad para 14 personas.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Descartado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 26/11/2026: rebote definitivo del correo de hoy: no existe el dominio cellerclua.cat (dirección no encontrada). Si se quiere recuperar, solo por teléfono."
     },
     {
       "id": "la-iaia-merce",
@@ -2653,9 +2653,9 @@
       "telefono": "647 761 196",
       "motivo": "Masía rural con granja, piscina, jardín y WiFi.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "camping-tivissa",
@@ -2669,9 +2669,9 @@
       "telefono": "",
       "motivo": "Cámping y albergue de interior con piscina y WiFi.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "casa-villa-fina",
@@ -2685,9 +2685,9 @@
       "telefono": "646 707 956",
       "motivo": "Casa «aislada» en la carretera de Nassos, rodeada de arrozales.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "hort-de-gerard",
@@ -2701,9 +2701,9 @@
       "telefono": "",
       "motivo": "Alojamiento rural «aislado» en Aldover, entre los Ports y el Ebro.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "venta-del-rome",
@@ -2717,9 +2717,9 @@
       "telefono": "977 435 470",
       "motivo": "Alojamiento rural y restaurante «aislado» en Horta de Sant Joan.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "mas-de-carlets",
@@ -2733,9 +2733,9 @@
       "telefono": "",
       "motivo": "Casa rural aislada en la partida Viarnets, fuera del núcleo.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "sym-naval",
@@ -2829,9 +2829,9 @@
       "telefono": "667 473 507",
       "motivo": "Nueva línea de fabricación en la instalación de Constantí.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "preciber",
@@ -2845,9 +2845,9 @@
       "telefono": "977 338 141",
       "motivo": "Ampliación de su fábrica en Reus: estructura de la nueva nave iniciada en abril de 2025.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "cal-sendra",
@@ -2861,9 +2861,9 @@
       "telefono": "977 331 417",
       "motivo": "Ampliación de su empresa de comida preparada en Reus.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "canopack",
@@ -2877,9 +2877,9 @@
       "telefono": "628 775 159",
       "motivo": "Nueva nave de 1.900 m² en Vilanova i la Geltrú, sumada a los 1.400 m² existentes.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "gramil-99",
@@ -2893,9 +2893,9 @@
       "telefono": "626 975 500",
       "motivo": "Nueva nave industrial de 70 x 45 m con tres puentes grúa en Vilanova i la Geltrú.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "calditec",
@@ -2909,9 +2909,9 @@
       "telefono": "977 541 690",
       "motivo": "Nave en el polígono Riu Clar, que se quedó dos días sin teléfono ni internet por un robo de cable.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "esinsa-gaskets",
@@ -2925,9 +2925,9 @@
       "telefono": "977 553 072",
       "motivo": "Nave en el polígono Riu Clar, que se quedó dos días sin teléfono ni internet por un robo de cable.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "proacit",
@@ -2941,9 +2941,9 @@
       "telefono": "977 249 595",
       "motivo": "Sede en el polígono Riu Clar, que se quedó dos días sin teléfono ni internet por un robo de cable.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "tecafric",
@@ -2957,9 +2957,9 @@
       "telefono": "977 548 100",
       "motivo": "Nave en el polígono Riu Clar, que se quedó dos días sin teléfono ni internet por un robo de cable.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "fic-suministros",
@@ -2973,9 +2973,9 @@
       "telefono": "977 554 176",
       "motivo": "Nave en el polígono Riu Clar, que se quedó dos días sin teléfono ni internet por un robo de cable.",
       "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Descartado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google). 26/11/2026: rebote definitivo del correo de hoy: buzón de info@ficsuministros.com lleno (Delivery Status Notification: Failure). Si se quiere recuperar, solo por teléfono."
     },
     {
       "id": "fundicion-galera",
@@ -3021,9 +3021,9 @@
       "telefono": "622 223 405",
       "motivo": "Masía aislada entre bosque y viñedos, finca de 4,5 ha, alojamiento para 30 personas y bodas de hasta 120 invitados.",
       "servicio": "Starlink desde 175 € + WiFi exterior",
-      "estado": "Borrador en Gmail",
-      "fechaContacto": "",
-      "notas": "Borrador creado 2026-11-19."
+      "estado": "Contactado",
+      "fechaContacto": "2026-11-26",
+      "notas": "Borrador creado 2026-11-19. Correo enviado 2026-11-26 (envío automático). Enlace de la firma cambiado a «almara.group» (el conector de Gmail convierte https://almara.group en un enlace de redirección de Google)."
     },
     {
       "id": "masia-olivera",
@@ -3744,6 +3744,150 @@
       "estado": "Sin contactar",
       "fechaContacto": "",
       "notas": "Llamar. Sin correo ni teléfono genérico en su web; dirección Ctra. N-340 km 1199, L'Arboç. Muy cerca de Calafell: valorar visita o contacto por LinkedIn/compras."
+    },
+    {
+      "id": "mas-gramuntill",
+      "nombre": "Mas Gramuntill",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "La Pobla de Segur",
+      "comarca": "Pallars Jussà",
+      "web": "https://www.gramuntill.cat/",
+      "email": "info@gramuntill.cat",
+      "telefono": "647 503 308",
+      "motivo": "Masía de 500 años a 9 km de La Pobla de Segur, junto al Congost de Collegats (Ctra. de Gramuntill s/n), para grupos grandes: dos casas o masía completa con piscina.",
+      "servicio": "Starlink desde 175 € + WiFi mesh",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Correo publicado en su web y en viujussa.cat. Las fichas no dicen qué conexión tienen: no afirmar que no tienen."
+    },
+    {
+      "id": "casa-masover",
+      "nombre": "Casa Masover",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Buira (Vall de Manyanet)",
+      "comarca": "Pallars Jussà",
+      "web": "https://www.casamasover.com/",
+      "email": "informacio@casamasover.com",
+      "telefono": "973 661 700",
+      "motivo": "Casa de pagès de 8 habitaciones (15 plazas) en la Vall de Manyanet con restaurante, apartamentos, centro de equitación y explotación agraria: varios edificios y exteriores que cubrir.",
+      "servicio": "Starlink desde 175 € + WiFi mesh",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Correo del listado oficial viujussa.cat (su web solo publica teléfonos 973 661 700 / 659 602 441)."
+    },
+    {
+      "id": "refugi-tacita",
+      "nombre": "Refugi Tacita",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "La Central de Capdella",
+      "comarca": "Pallars Jussà",
+      "web": "https://www.refugitacita.com/",
+      "email": "info@refugitacita.com",
+      "telefono": "973 663 121",
+      "motivo": "Refugio de montaña de 23 plazas en la Central de Capdella, al pie del Parque Nacional d’Aigüestortes, con comedor y jardín.",
+      "servicio": "Starlink desde 175 €",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Correo del listado oficial viujussa.cat (su web da error de certificado). Móvil 608 468 517."
+    },
+    {
+      "id": "hotel-montseny-espui",
+      "nombre": "Hotel Montseny",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Espui",
+      "comarca": "Pallars Jussà",
+      "web": "https://hotelmontseny.com/",
+      "email": "info@hotelmontseny.com",
+      "telefono": "973 66 30 60",
+      "motivo": "Hotel familiar con restaurante en Espui, al fondo de la Vall Fosca, al pie de los picos más altos del Pallars Jussà y cerca del teleférico de Sallente.",
+      "servicio": "Starlink desde 175 € (principal o respaldo) + WiFi",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Correo del listado oficial viujussa.cat."
+    },
+    {
+      "id": "la-fabrica-senterada",
+      "nombre": "La Fàbrica Casa Rural",
+      "segmento": "Rural",
+      "provincia": "Lleida",
+      "localidad": "Senterada",
+      "comarca": "Pallars Jussà",
+      "web": "https://www.lafabricacasarural.com/",
+      "email": "info@lafabricacasarural.com",
+      "telefono": "973 661 756",
+      "motivo": "Masía de agroturismo en una finca con piscifactoría, taverna-bar, piscina y jardín a la entrada de la Vall Fosca: el WiFi tiene que llegar a los exteriores.",
+      "servicio": "WiFi mesh exterior + Starlink desde 175 €",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Ya anuncian WiFi: enfoque de ampliar cobertura exterior o respaldo. Correo del listado oficial viujussa.cat. Móvil 659 569 067."
+    },
+    {
+      "id": "collbaix",
+      "nombre": "Collbaix",
+      "segmento": "Naves y polígonos",
+      "provincia": "Barcelona",
+      "localidad": "Sant Salvador de Guardiola (Salelles)",
+      "comarca": "Bages",
+      "web": "https://collbaix.com/",
+      "email": "info@collbaix.com",
+      "telefono": "938 352 815",
+      "motivo": "Inauguró una nave logística nueva de 2.600 m² en el polígono de Salelles (Regió7, 28/11/2025) dentro de una renovación integral de sus instalaciones; prevé un edificio corporativo hacia 2028-2029.",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Fabricante de persianas enrollables y puertas automáticas; correo de su página de contacto."
+    },
+    {
+      "id": "roig-construccions",
+      "nombre": "Roig Construccions",
+      "segmento": "Naves y polígonos",
+      "provincia": "Barcelona",
+      "localidad": "Sant Pere de Ribes",
+      "comarca": "Garraf",
+      "web": "https://roigconstruccions.com/project/promocion-brisa-del-garraf/",
+      "email": "roig@roigconstruccions.com",
+      "telefono": "934 519 194",
+      "motivo": "Constructora de la promoción Brisa del Garraf en Sant Pere de Ribes: 78 viviendas plurifamiliares y 9 unifamiliares, 12.500 m², obra de 22 meses con entrega en 2027.",
+      "servicio": "ICT y telecomunicaciones de obra",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Oficina en Av. Diagonal 361, Barcelona. Obra a unos 25 km de Calafell."
+    },
+    {
+      "id": "hinaco",
+      "nombre": "Hinaco (Hidalgo Navarro Hinaco)",
+      "segmento": "Naves y polígonos",
+      "provincia": "Lleida",
+      "localidad": "Lleida",
+      "comarca": "Segrià",
+      "web": "https://hinaco.es/obra-nueva-lleida/",
+      "email": "hinaco@hinaco.es",
+      "telefono": "974 40 37 55",
+      "motivo": "Constructora e inmobiliaria con nueva promoción propia Aire Residencial en Lleida (zona Parc de l’Aigua), pisos de 2 a 4 dormitorios con zona verde y piscinas.",
+      "servicio": "ICT y telecomunicaciones de obra",
+      "estado": "Borrador en Gmail",
+      "fechaContacto": "",
+      "notas": "Borrador creado 2026-11-26. Sede en Monzón (Huesca); ventas@hinaco.es para la inmobiliaria. No se ha confirmado el estado exacto de la obra."
+    },
+    {
+      "id": "jsv-logistic-molins",
+      "nombre": "JSV Logistic (nave de Molins de Rei)",
+      "segmento": "Naves y polígonos",
+      "provincia": "Barcelona",
+      "localidad": "Molins de Rei",
+      "comarca": "Baix Llobregat",
+      "web": "https://jsvlogistic.com/contacto/",
+      "email": "",
+      "telefono": "934 415 852",
+      "motivo": "Según Burgos Conecta, JSV construye en Molins de Rei su primera nave en Barcelona, con apertura prevista en noviembre de 2026.",
+      "servicio": "Starlink desde 249 € + redes/WiFi/CCTV",
+      "estado": "Sin contactar",
+      "fechaContacto": "",
+      "notas": "2026-11-26: Llamar. Su web no publica correo (solo formulario); teléfono de la oficina de Barcelona 934 415 852. Grupo burgalés: preguntar por responsable de la nueva nave/IT."
     }
   ]
 }
