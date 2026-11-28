@@ -283,3 +283,60 @@ window.Nube = (() => {
     atras, api, funcion, rpcPublica, configurado, sesion, entrar, salir, requerir, marcar, sincronizar, subirFoto, bajarFoto, borrarFoto, reintentarFotos,
     clientes, estado: () => est, CLAVES };
 })();
+
+// ---------- Deslizar hacia abajo para actualizar (solo con la app abierta desde la pantalla de inicio) ----------
+(function () {
+  const app = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (!app || !("ontouchstart" in window)) return;
+  const UMBRAL = 70, MAX = 110;
+  let y0 = null, tirando = false, dist = 0, ind = null, recargando = false;
+  function crear() {
+    if (ind) return ind;
+    const st = document.createElement("style");
+    st.textContent = "#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9999;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(11,31,58,.25);display:grid;place-items:center;pointer-events:none;opacity:0;transform:translateY(-60px)}" +
+      "#ptr svg{width:22px;height:22px;transition:transform .15s}#ptr.listo svg{transform:rotate(180deg)}#ptr.gira svg{animation:ptrg .8s linear infinite}@keyframes ptrg{to{transform:rotate(360deg)}}";
+    document.head.appendChild(st);
+    ind = document.createElement("div"); ind.id = "ptr"; ind.setAttribute("aria-hidden", "true");
+    ind.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+    document.body.appendChild(ind); return ind;
+  }
+  function pintar(d, anim) {
+    const el = crear(); el.style.transition = anim ? "transform .25s, opacity .25s" : "none";
+    el.style.transform = "translateY(" + (d - 60) + "px)"; el.style.opacity = Math.min(1, d / UMBRAL);
+    el.classList.toggle("listo", d >= UMBRAL);
+  }
+  function bloqueado(t) {
+    const de = document.scrollingElement || document.documentElement;
+    if (de.scrollTop > 0 || window.scrollY > 0) return true;
+    const ov = getComputedStyle(document.body).overflow + getComputedStyle(document.documentElement).overflow;
+    if (/hidden/.test(ov)) return true;                               // pantallas fijas, como el editor de planos
+    if (document.querySelector(".velo.on")) return true;              // con una ventana abierta
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true; // escribiendo en un campo
+    for (let e = t; e && e !== document.body; e = e.parentElement) {
+      if (e.tagName === "CANVAS" || e.hasAttribute("data-no-ptr")) return true;
+      if (e.scrollTop > 0) return true;                                // dentro de una lista ya desplazada
+    }
+    return false;
+  }
+  document.addEventListener("touchstart", e => {
+    if (recargando || e.touches.length !== 1 || bloqueado(e.target)) { y0 = null; return; }
+    y0 = e.touches[0].clientY; tirando = false; dist = 0;
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (y0 === null) return;
+    const dy = e.touches[0].clientY - y0;
+    if (dy <= 0) { if (tirando) pintar(0, false); y0 = tirando ? y0 : null; dist = 0; return; }
+    tirando = true; dist = Math.min(MAX, dy * 0.5); pintar(dist, false);
+  }, { passive: true });
+  function soltar() {
+    if (y0 === null) return; y0 = null;
+    if (!tirando) return; tirando = false;
+    if (dist >= UMBRAL) {
+      recargando = true; pintar(UMBRAL, true); ind.classList.remove("listo"); ind.classList.add("gira");
+      setTimeout(() => location.reload(), 150);
+    } else pintar(0, true);
+  }
+  document.addEventListener("touchend", soltar, { passive: true });
+  document.addEventListener("touchcancel", soltar, { passive: true });
+})();
