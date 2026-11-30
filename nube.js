@@ -5,7 +5,7 @@ window.Nube = (() => {
   // ---------- Equipo: "ver como" (el administrador abre los datos de un técnico) ----------
   // Mientras se ve a un técnico, sus datos se guardan en el móvil aparte de los tuyos.
   const DATOS = ["almara-clientes-v1", "almara-planos-v1", "almara-pres-v1", "almara-material-v1",
-    "almara-ts-clientes", "almara-ts-planos", "almara-ts-presupuestos", "almara-ts-material", "almara-fotos-pend"];
+    "almara-ts-clientes", "almara-ts-planos", "almara-ts-presupuestos", "almara-ts-material", "almara-fotos-pend", "almara-cobertura-v1", "almara-ts-cobertura"];
   const verComo = () => { try { return JSON.parse(sessionStorage.getItem("almara-ver")); } catch (e) { return null; } };
   (() => {
     const P = Storage.prototype, g = P.getItem, st = P.setItem, rm = P.removeItem;
@@ -22,7 +22,8 @@ window.Nube = (() => {
     planos: ["almara-planos-v1"],
     presupuestos: ["almara-pres-v1"],
     empresa: ["almara-empresa-v1", "almara-tarifas-v1"],
-    material: ["almara-material-v1"]
+    material: ["almara-material-v1"],
+    cobertura: ["almara-cobertura-v1"]
   };
   const configurado = () => /^https:\/\//.test(URLB) && KEY.length > 30;
   const sesion = () => { try { return JSON.parse(localStorage.getItem(SK)); } catch (e) { return null; } };

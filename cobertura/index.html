@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/base.css">
+<title>Cobertura WiFi · ALMARA</title>
+<style>
+html.ed,html.ed body{height:100%;overflow:hidden;overscroll-behavior:none}
+.est{display:flex;align-items:center;gap:10px;cursor:pointer}.est .mini-img{width:58px;height:58px;border-radius:10px;background:var(--claro) center/cover;flex:none;display:grid;place-items:center;font-size:24px}
+.est .q{flex:1;min-width:0}.est .q b{display:block;font-size:15px}.est .q small{color:var(--gris);font-size:12.5px}
+#ed{position:fixed;left:0;right:0;top:calc(var(--st) + 56px);bottom:0;background:#1c2530;overflow:hidden;touch-action:none;display:none}
+html.ed #ed{display:block}html.ed main{display:none}
+#lienzo{position:absolute;left:0;top:0;transform-origin:0 0}
+#lienzo img,#lienzo svg{position:absolute;left:0;top:0;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
+#barra{position:absolute;left:6px;right:6px;bottom:calc(var(--sb) + 8px);display:flex;gap:5px;justify-content:center;pointer-events:none}
+#barra button{pointer-events:auto;background:#fff;border-radius:12px;padding:9px 8px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:5px}
+#barra button.on{background:var(--azul);color:#fff}
+#info{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+#info>div{pointer-events:auto;background:rgba(255,255,255,.95);border-radius:12px;padding:7px 10px;font-size:12.5px;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#guia{background:#FFF8EC!important;color:#7a4a00;max-width:100%}
+#leyenda span{display:inline-flex;align-items:center;gap:4px;margin-right:8px}#leyenda i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#panel{position:absolute;left:8px;right:8px;bottom:calc(var(--sb) + 60px);background:#fff;border-radius:14px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;max-width:520px;margin:0 auto}
+#panel.on{display:block}#panel h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center}#panel h4 .x{margin-left:auto;font-size:20px;width:30px;height:30px}
+#panel select,#panel input{margin-top:2px;padding:8px;font-size:15px}
+#panel .fila{display:flex;gap:6px;align-items:end}#panel .fila>*{flex:1}
+.rng{display:flex;align-items:center;gap:8px}.rng input{flex:1;padding:0}
+.nota{font-size:12px;color:var(--gris);margin-top:6px;line-height:1.4}
+</style>
+</head>
+<body>
+<header><a class="ib" href="/" id="bAtras">⌂</a><div class="tit"><small>ALMARA · COBERTURA WIFI <span id="nubeEst" style="color:#8FA3BC">☁︎</span></small><b id="titulo">Cobertura WiFi exterior</b></div><button class="ib" id="bMas" title="Nuevo estudio">＋</button></header>
+<main id="main"></main>
+<div id="ed">
+  <div id="lienzo"><img id="fondo" alt=""><svg id="capa"></svg></div>
+  <div id="info"><div id="resumen"></div><div id="leyenda"><span><i style="background:#2E9D5B"></i>Buena</span><span><i style="background:#F2B705"></i>Aceptable</span><span><i style="background:#E8730C"></i>Débil</span></div><div id="guia" hidden></div></div>
+  <div id="panel"></div>
+  <div id="barra">
+    <button data-h="punto">📡 Punto</button><button data-h="cable">🔌 Cable</button><button data-h="medir">📏 Medir</button><button data-h="escala">⚖️ Escala</button><button data-h="menu">⋯ Más</button>
+  </div>
+</div>
+<div class="velo" id="vHoja"><div class="hoja"><h2 id="hTit">Cobertura <button class="x" data-cerrar>×</button></h2><div id="hCuerpo"></div></div></div>
+<div class="velo" id="vDlg" style="align-items:center;padding:16px;z-index:20"><div class="hoja" style="border-radius:16px;max-width:420px">
+  <div id="dMsg" style="font-weight:700;font-size:16px;margin-bottom:12px;white-space:pre-wrap"></div><input id="dIn" inputmode="decimal" autocomplete="off">
+  <div class="fila2" style="margin-top:12px"><button class="btn" id="dNo" style="margin:0">Cancelar</button><button class="btn az" id="dOk" style="margin:0">Aceptar</button></div></div></div>
+<input type="file" id="fFoto" accept="image/*" hidden>
+<div id="aviso"></div>
+<script src="/config.js"></script><script src="/nube.js"></script>
+<script>
+"use strict";
+if(!Nube.requerir())throw new Error("Hay que iniciar sesión");
+const LS="almara-cobertura-v1";
+// Alcance orientativo a un móvil, en campo abierto y con el punto a 3-5 m de altura
+const MODELOS=[
+ {id:"eap610o",nom:"TP-Link EAP610-Outdoor (WiFi 6)",r:100,tipo:"omni"},
+ {id:"eap225o",nom:"TP-Link EAP225-Outdoor",r:80,tipo:"omni"},
+ {id:"uacmesh",nom:"Ubiquiti UniFi AC Mesh",r:90,tipo:"omni"},
+ {id:"wavlink",nom:"Wavlink exterior AC1200",r:70,tipo:"omni"},
+ {id:"sector90",nom:"Antena sectorial 90°",r:160,tipo:"sector",ang:90},
+ {id:"sector60",nom:"Antena sectorial 60°",r:200,tipo:"sector",ang:60},
+ {id:"pers",nom:"Personalizado",r:60,tipo:"omni"}];
+const ENTORNOS=[{id:"abierto",nom:"Campo abierto",f:1},{id:"arboles",nom:"Algunos árboles y casetas",f:.75},{id:"denso",nom:"Mucha vegetación o bungalós",f:.55}];
+const ZONAS=[[1,"#E8730C",.20],[.8,"#F2B705",.22],[.5,"#2E9D5B",.26]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
+const r1=v=>Math.round(v*10)/10;
+const fmt=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const aviso=(t,ms)=>{const a=$("aviso");a.textContent=t;a.style.display=t?"block":"none";clearTimeout(aviso.t);if(t)aviso.t=setTimeout(()=>a.style.display="none",ms||2000)};
+function dialogo(msg,valor,inp){return new Promise(ok=>{const v=$("vDlg"),i=$("dIn");$("dMsg").textContent=msg;i.style.display=inp?"block":"none";i.value=valor||"";v.classList.add("on");if(inp)setTimeout(()=>{i.focus();i.select()},60);
+  const fin=r=>{v.classList.remove("on");ok(r)};$("dOk").onclick=()=>fin(inp?i.value:true);$("dNo").onclick=()=>fin(inp?null:false);i.onkeydown=e=>{if(e.key==="Enter")fin(i.value)}})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cerrar]");if(b)b.closest(".velo").classList.remove("on")});
+
+// ---------- Datos ----------
+let D={estudios:[]},E=null;
+function cargar(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.estudios)D=s}catch(e){}}
+function guardar(){try{if(E)E.act=Date.now();localStorage.setItem(LS,JSON.stringify(D));Nube.marcar("cobertura")}catch(e){aviso("No se ha podido guardar",2500)}}
+const IDB={p:null,
+  abrir(){return this.p||(this.p=new Promise((ok,ko)=>{try{const r=indexedDB.open("almara-cobertura",1);r.onupgradeneeded=()=>r.result.createObjectStore("img");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}))},
+  async get(k){const db=await this.abrir();return new Promise((ok,ko)=>{const q=db.transaction("img").objectStore("img").get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ko(q.error)})},
+  async set(k,v){const db=await this.abrir();return new Promise((ok,ko)=>{const t=db.transaction("img","readwrite");t.objectStore("img").put(v,k);t.oncomplete=()=>ok();t.onerror=()=>ko(t.error)})}};
+const URLS={};
+async function urlImg(id){if(!id)return null;if(URLS[id])return URLS[id];let b=await IDB.get(id).catch(()=>null);
+  if(!b){b=await Nube.bajarFoto(id);if(b)await IDB.set(id,b).catch(()=>{})}return b?(URLS[id]=URL.createObjectURL(b)):null}
+
+// ---------- Lista de estudios ----------
+function pintarLista(){
+  document.documentElement.classList.remove("ed");$("titulo").textContent="Cobertura WiFi exterior";$("bMas").hidden=false;$("bAtras").href="/";$("bAtras").textContent="⌂";
+  const L=D.estudios.slice().sort((a,b)=>(b.act||0)-(a.act||0));
+  let h=`<div class="card" style="font-size:14px;line-height:1.45">Sube una captura de Google Maps en vista satélite (o la foto de un plano), marca la escala y ve colocando los puntos de acceso para ver hasta dónde llega el WiFi.</div>`;
+  if(!L.length)h+=`<div class="vacio">Aún no tienes estudios de cobertura.<br><br><button class="btn az" id="bNuevo2" style="max-width:280px;margin:0 auto">＋ Nuevo estudio</button></div>`;
+  else{h+=`<h3>Estudios</h3>`;for(const s of L){const cl=s.clienteId&&Nube.clientes().find(c=>c.id===s.clienteId);
+    h+=`<div class="card est" data-id="${s.id}"><span class="mini-img" data-img="${esc(s.img&&s.img.id||"")}">${s.img?"":"📡"}</span><span class="q"><b>${esc(s.nombre||"Sin nombre")}</b><small>${s.aps.length} punto${s.aps.length===1?"":"s"}${s.mpp?"":" · sin escala"}${cl?" · "+esc(cl.nombre):""}</small></span><span style="color:var(--gris)">›</span></div>`}}
+  $("main").innerHTML=h;
+  if($("bNuevo2"))$("bNuevo2").onclick=nuevo;
+  $("main").querySelectorAll(".est").forEach(el=>el.onclick=()=>abrir(el.dataset.id));
+  $("main").querySelectorAll("[data-img]").forEach(async el=>{const u=await urlImg(el.dataset.img);if(u)el.style.backgroundImage=`url(${u})`});
+}
+function nuevo(){
+  const cls=Nube.clientes();
+  $("hTit").firstChild.textContent="Nuevo estudio ";
+  $("hCuerpo").innerHTML=`<label>Nombre<input id="nNom" placeholder="Ej: Càmping Terra Alta" autocomplete="off"></label>
+   ${cls.length?`<label>Cliente (opcional)<select id="nCli"><option value="">—</option>${cls.map(c=>`<option value="${c.id}">${esc(c.nombre)}</option>`).join("")}</select></label>`:""}
+   <label>Fondo</label><button class="btn az" id="nFoto">🖼 Subir captura o plano</button><button class="btn" id="nSin">Sin imagen (cuadrícula de 200 × 200 m)</button>
+   <p class="nota">Consejo: en Google Maps pon la vista satélite, encuadra la zona y haz una captura en la que se vea la barra de escala (abajo a la derecha). Después la usarás para medir.</p>`;
+  $("vHoja").classList.add("on");
+  const crear=img=>{const s={id:uid(),nombre:$("nNom").value.trim()||"Estudio de cobertura",clienteId:($("nCli")&&$("nCli").value)||"",img,mpp:img?0:.2,w:img?img.w:1000,h:img?img.h:1000,
+    entorno:"arboles",aps:[],cables:[],creado:Date.now(),act:Date.now()};D.estudios.push(s);E=s;guardar();$("vHoja").classList.remove("on");abrir(s.id)};
+  $("nSin").onclick=()=>crear(null);
+  $("nFoto").onclick=()=>{const f=$("fFoto");f.value="";f.onchange=async()=>{const file=f.files[0];if(!file)return;aviso("Preparando la imagen…",8000);
+    try{const img=await prepararImg(file);aviso("");crear(img)}catch(e){aviso("No se ha podido abrir la imagen",3000)}};f.click()};
+}
+async function prepararImg(file){
+  const bm=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)});
+  const k=Math.min(1,2200/Math.max(bm.naturalWidth,bm.naturalHeight)),w=Math.round(bm.naturalWidth*k),h=Math.round(bm.naturalHeight*k);
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.85));const id="cob-"+uid();
+  await IDB.set(id,blob).catch(()=>{});URLS[id]=URL.createObjectURL(blob);Nube.subirFoto(id,blob);return{id,w,h}}
+
+// ---------- Editor ----------
+let V={s:1,x:0,y:0},herr="",sel=null,tmp=[],cableAct=null;
+const ENT=()=>(ENTORNOS.find(x=>x.id===E.entorno)||ENTORNOS[1]).f;
+const modelo=ap=>MODELOS.find(m=>m.id===ap.modelo)||MODELOS[0];
+const radioM=ap=>(ap.r!=null?ap.r:modelo(ap).r)*ENT();
+const px=m=>E.mpp?m/E.mpp:0;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const largo=pts=>{let t=0;for(let i=1;i<pts.length;i++)t+=dist(pts[i-1],pts[i]);return t};
+async function abrir(id){
+  E=D.estudios.find(s=>s.id===id);if(!E)return pintarLista();
+  document.documentElement.classList.add("ed");$("titulo").textContent=E.nombre;$("bMas").hidden=true;$("bAtras").href="#";$("bAtras").textContent="‹";
+  $("bAtras").onclick=e=>{e.preventDefault();cerrarEd()};
+  herr="";sel=null;tmp=[];cableAct=null;$("panel").classList.remove("on");
+  const f=$("fondo");f.removeAttribute("src");$("lienzo").style.width=E.w+"px";$("lienzo").style.height=E.h+"px";
+  const cap=$("capa");cap.setAttribute("width",E.w);cap.setAttribute("height",E.h);cap.setAttribute("viewBox",`0 0 ${E.w} ${E.h}`);
+  if(E.img){const u=await urlImg(E.img.id);if(u)f.src=u;else aviso("No se encuentra la imagen en este móvil",3000)}
+  encajar();dibujar();guia();
+}
+function cerrarEd(){E=null;$("bAtras").onclick=null;history.replaceState(null,"",location.pathname);pintarLista()}
+function encajar(){const r=$("ed").getBoundingClientRect();const s=Math.min(r.width/E.w,(r.height-60)/E.h);V={s,x:(r.width-E.w*s)/2,y:Math.max(8,(r.height-E.h*s)/2)};aplicar()}
+function aplicar(){$("lienzo").style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`;dibujar()}
+function guia(t){const g=$("guia");
+  if(t==null){if(!E.mpp)t="Primero marca la escala: pulsa ⚖️ Escala y toca los dos extremos de la barra de escala de la captura (o de cualquier distancia que conozcas).";
+    else if(herr==="punto")t="Toca el mapa donde vas a poner cada punto de acceso. Arrastra un punto para moverlo.";
+    else if(herr==="cable")t=cableAct?"Toca para seguir el recorrido del cable. Pulsa «Terminar cable» al acabar.":"Toca donde empieza el cable (por ejemplo, el router o el rack).";
+    else if(herr==="medir")t="Toca dos puntos para medir la distancia.";
+    else if(herr==="escala")t="Toca los dos extremos de una distancia conocida.";
+    else t=""}
+  g.textContent=t;g.hidden=!t}
+function resumen(){
+  if(!E.mpp){$("resumen").textContent="Sin escala";return}
+  const cab=E.cables.reduce((t,c)=>t+largo(c.pts)*E.mpp,0);
+  $("resumen").innerHTML=`📡 ${E.aps.length} punto${E.aps.length===1?"":"s"} · 🔌 ${fmt(cab)} m de cable · ${esc((ENTORNOS.find(x=>x.id===E.entorno)||{}).nom||"")}`}
+
+function svgEstudio(k){ // k = 1/escala de pantalla, para que textos y trazos tengan tamaño fijo
+  let h="";const p=px(1);
+  if(!E.img){for(let m=0;m<=E.w*E.mpp+0.1;m+=10){const x=m/E.mpp;h+=`<line x1="${x}" y1="0" x2="${x}" y2="${E.h}" stroke="${m%50?"#e3e9f0":"#c4cfdc"}" stroke-width="${k}"/>`}
+    for(let m=0;m<=E.h*E.mpp+0.1;m+=10){const y=m/E.mpp;h+=`<line x1="0" y1="${y}" x2="${E.w}" y2="${y}" stroke="${m%50?"#e3e9f0":"#c4cfdc"}" stroke-width="${k}"/>`}}
+  if(E.mpp){
+    for(const [f,col,op] of ZONAS)for(const ap of E.aps){const R=px(radioM(ap))*f;const m=modelo(ap);
+      if(m.tipo==="sector"){const a0=((ap.dir||0)-(m.ang/2)-90)*Math.PI/180,a1=((ap.dir||0)+(m.ang/2)-90)*Math.PI/180,big=m.ang>180?1:0;
+        h+=`<path d="M${ap.x},${ap.y} L${ap.x+R*Math.cos(a0)},${ap.y+R*Math.sin(a0)} A${R},${R} 0 ${big} 1 ${ap.x+R*Math.cos(a1)},${ap.y+R*Math.sin(a1)} Z" fill="${col}" fill-opacity="${op}"/>`}
+      else h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${R}" fill="${col}" fill-opacity="${op}"/>`}
+    for(const ap of E.aps){const R=px(radioM(ap)),m=modelo(ap);
+      if(m.tipo!=="sector")h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${R}" fill="none" stroke="#E8730C" stroke-width="${1.5*k}" stroke-dasharray="${6*k} ${4*k}"/>`}}
+  for(const c of E.cables.concat(cableAct?[cableAct]:[])){if(c.pts.length<2)continue;
+    h+=`<polyline points="${c.pts.map(q=>q.x+","+q.y).join(" ")}" fill="none" stroke="#0B1F3A" stroke-width="${5*k}" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+      <polyline points="${c.pts.map(q=>q.x+","+q.y).join(" ")}" fill="none" stroke="#FFD54F" stroke-width="${2.6*k}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(E.mpp){const q=c.pts[Math.floor(c.pts.length/2)],q0=c.pts[Math.floor(c.pts.length/2)-1]||q;h+=etiqueta((q.x+q0.x)/2,(q.y+q0.y)/2,fmt(largo(c.pts)*E.mpp)+" m",k,"#FFD54F","#0B1F3A")}}
+  if(cableAct)for(const q of cableAct.pts)h+=`<circle cx="${q.x}" cy="${q.y}" r="${4*k}" fill="#FFD54F" stroke="#0B1F3A" stroke-width="${1.5*k}"/>`;
+  E.aps.forEach((ap,i)=>{const on=sel===ap.id;
+    h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${(on?15:12)*k}" fill="${on?"#1E88E5":"#0B1F3A"}" stroke="#fff" stroke-width="${3*k}"/>
+      <text x="${ap.x}" y="${ap.y+4.5*k}" text-anchor="middle" font-size="${13*k}" font-weight="800" fill="#fff" font-family="-apple-system,Helvetica,Arial">${i+1}</text>`;
+    if(modelo(ap).tipo==="sector"){const a=((ap.dir||0)-90)*Math.PI/180;h+=`<line x1="${ap.x+16*k*Math.cos(a)}" y1="${ap.y+16*k*Math.sin(a)}" x2="${ap.x+30*k*Math.cos(a)}" y2="${ap.y+30*k*Math.sin(a)}" stroke="#fff" stroke-width="${3*k}" stroke-linecap="round"/>`}});
+  for(const q of tmp)h+=`<circle cx="${q.x}" cy="${q.y}" r="${6*k}" fill="#C62828" stroke="#fff" stroke-width="${2*k}"/>`;
+  if(tmp.length===2){h+=`<line x1="${tmp[0].x}" y1="${tmp[0].y}" x2="${tmp[1].x}" y2="${tmp[1].y}" stroke="#C62828" stroke-width="${2.5*k}"/>`;
+    if(herr==="medir"&&E.mpp)h+=etiqueta((tmp[0].x+tmp[1].x)/2,(tmp[0].y+tmp[1].y)/2,fmt(dist(tmp[0],tmp[1])*E.mpp)+" m",k,"#fff","#C62828")}
+  return h}
+function etiqueta(x,y,t,k,bg,fg){const w=(t.length*7.2+12)*k;return`<rect x="${x-w/2}" y="${y-11*k}" width="${w}" height="${22*k}" rx="${8*k}" fill="${bg}" stroke="${fg}" stroke-width="${1*k}"/><text x="${x}" y="${y+4.5*k}" text-anchor="middle" font-size="${12.5*k}" font-weight="700" fill="${fg}" font-family="-apple-system,Helvetica,Arial">${esc(t)}</text>`}
+function dibujar(){if(!E)return;$("capa").innerHTML=svgEstudio(1/V.s);resumen();
+  document.querySelectorAll("#barra [data-h]").forEach(b=>b.classList.toggle("on",b.dataset.h===herr));
+  const bc=document.querySelector('#barra [data-h="cable"]');bc.textContent=cableAct?"✓ Terminar cable":"🔌 Cable"}
+
+// Gestos: un dedo arrastra el mapa (o un punto), dos dedos hacen zoom, un toque actúa según la herramienta
+const PT=new Map();let gesto=null;
+const aMundo=(cx,cy)=>{const r=$("ed").getBoundingClientRect();return{x:(cx-r.left-V.x)/V.s,y:(cy-r.top-V.y)/V.s}};
+function apEn(w){const lim=22/V.s;let best=null,bd=lim;for(const ap of E.aps){const d=dist(ap,w);if(d<bd){bd=d;best=ap}}return best}
+$("ed").addEventListener("pointerdown",e=>{if(e.target.closest("#barra,#panel,#info"))return;$("ed").setPointerCapture(e.pointerId);PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(PT.size===1){const w=aMundo(e.clientX,e.clientY),ap=apEn(w);gesto={t:"uno",x0:e.clientX,y0:e.clientY,v0:{...V},ap,ap0:ap&&{x:ap.x,y:ap.y},mov:false}}
+  else if(PT.size===2){const [a,b]=[...PT.values()];gesto={t:"dos",d0:Math.hypot(a.x-b.x,a.y-b.y),c0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:{...V}}}});
+$("ed").addEventListener("pointermove",e=>{if(!PT.has(e.pointerId)||!gesto)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(gesto.t==="uno"){const dx=e.clientX-gesto.x0,dy=e.clientY-gesto.y0;if(Math.hypot(dx,dy)>7)gesto.mov=true;if(!gesto.mov)return;
+    if(gesto.ap&&(herr==="punto"||herr===""||sel===gesto.ap.id)){gesto.ap.x=Math.max(0,Math.min(E.w,gesto.ap0.x+dx/V.s));gesto.ap.y=Math.max(0,Math.min(E.h,gesto.ap0.y+dy/V.s));dibujar()}
+    else{V.x=gesto.v0.x+dx;V.y=gesto.v0.y+dy;aplicar()}}
+  else if(gesto.t==="dos"&&PT.size===2){const [a,b]=[...PT.values()],d=Math.hypot(a.x-b.x,a.y-b.y),c={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    const r=$("ed").getBoundingClientRect(),s=Math.max(.05,Math.min(12,gesto.v0.s*d/gesto.d0));
+    const wx=(gesto.c0.x-r.left-gesto.v0.x)/gesto.v0.s,wy=(gesto.c0.y-r.top-gesto.v0.y)/gesto.v0.s;
+    V={s,x:c.x-r.left-wx*s,y:c.y-r.top-wy*s};aplicar()}});
+function finPt(e){if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);
+  if(gesto&&gesto.t==="uno"&&PT.size===0){if(!gesto.mov)toque(aMundo(e.clientX,e.clientY),gesto.ap);else if(gesto.ap&&gesto.ap.x!==gesto.ap0.x)guardar()}
+  if(PT.size===0)gesto=null;else if(gesto&&gesto.t==="dos")gesto=null}
+$("ed").addEventListener("pointerup",finPt);$("ed").addEventListener("pointercancel",finPt);
+$("ed").addEventListener("wheel",e=>{e.preventDefault();const r=$("ed").getBoundingClientRect(),k=Math.exp(-e.deltaY*.0015),s=Math.max(.05,Math.min(12,V.s*k));
+  const wx=(e.clientX-r.left-V.x)/V.s,wy=(e.clientY-r.top-V.y)/V.s;V={s,x:e.clientX-r.left-wx*s,y:e.clientY-r.top-wy*s};aplicar()},{passive:false});
+
+async function toque(w,ap){
+  if(w.x<0||w.y<0||w.x>E.w||w.y>E.h){if(herr!=="cable")return}
+  if(herr==="escala"||herr==="medir"){tmp.push(w);if(tmp.length>2)tmp=[w];dibujar();
+    if(tmp.length===2&&herr==="escala"){const v=await dialogo("¿Cuántos metros hay entre los dos puntos?\n(En la barra de escala de Google Maps suele poner 20 o 50 metros)",E.mpp?String(r1(dist(tmp[0],tmp[1])*E.mpp)):"",true);
+      const m=num(v),d=dist(tmp[0],tmp[1]);if(m>0&&d>3){E.mpp=m/d;guardar();aviso("Escala guardada");herr="";tmp=[]}else{tmp=[]}dibujar();guia()}
+    return}
+  if(herr==="cable"){if(!cableAct){cableAct={id:uid(),pts:[ap?{x:ap.x,y:ap.y}:w]}}else cableAct.pts.push(ap?{x:ap.x,y:ap.y}:w);dibujar();guia();return}
+  if(ap){sel=ap.id;dibujar();panelAp();return}
+  if(herr==="punto"){if(!E.mpp){aviso("Marca antes la escala con ⚖️",2600);return}
+    const ult=E.aps[E.aps.length-1],n={id:uid(),x:w.x,y:w.y,modelo:ult?ult.modelo:MODELOS[0].id,dir:0};E.aps.push(n);sel=n.id;guardar();dibujar();panelAp();return}
+  sel=null;$("panel").classList.remove("on");dibujar()}
+
+function panelAp(){const ap=E.aps.find(a=>a.id===sel);if(!ap){$("panel").classList.remove("on");return}
+  const i=E.aps.indexOf(ap)+1,m=modelo(ap),base=ap.r!=null?ap.r:m.r;
+  $("panel").innerHTML=`<h4>Punto ${i} <button class="x" data-p="cerrar">×</button></h4>
+   <label style="margin:4px 0">Equipo<select data-p="modelo">${MODELOS.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.nom)}</option>`).join("")}</select></label>
+   <label style="margin:6px 0">Alcance en campo abierto: <b data-p="rtx">${fmt(base)} m</b><div class="rng"><input type="range" min="10" max="400" step="5" value="${base}" data-p="r"></div></label>
+   ${m.tipo==="sector"?`<label style="margin:6px 0">Orientación: <b data-p="dtx">${ap.dir||0}°</b><div class="rng"><input type="range" min="0" max="355" step="5" value="${ap.dir||0}" data-p="dir"></div></label>`:""}
+   <p class="nota">Con «${esc((ENTORNOS.find(x=>x.id===E.entorno)||{}).nom)}» llega a unos <b>${fmt(radioM(ap))} m</b>. Señal buena hasta la mitad, aceptable hasta el 80 %.</p>
+   <div class="fila2" style="margin-top:6px"><button class="btn" data-p="borrar" style="margin:0;color:var(--rojo)">Quitar punto</button><button class="btn az" data-p="cerrar" style="margin:0">Listo</button></div>`;
+  $("panel").classList.add("on")}
+$("panel").addEventListener("input",e=>{const ap=E&&E.aps.find(a=>a.id===sel);if(!ap)return;const p=e.target.dataset.p;
+  if(p==="r"){ap.r=num(e.target.value);$("panel").querySelector('[data-p="rtx"]').textContent=fmt(ap.r)+" m"}
+  if(p==="dir"){ap.dir=num(e.target.value);$("panel").querySelector('[data-p="dtx"]').textContent=ap.dir+"°"}dibujar()});
+$("panel").addEventListener("change",e=>{const ap=E&&E.aps.find(a=>a.id===sel);if(!ap)return;const p=e.target.dataset.p;
+  if(p==="modelo"){ap.modelo=e.target.value;delete ap.r}guardar();dibujar();panelAp()});
+$("panel").addEventListener("click",async e=>{const p=e.target.dataset.p;if(!p)return;
+  if(p==="cerrar"){sel=null;$("panel").classList.remove("on");dibujar()}
+  if(p==="borrar"&&await dialogo("¿Quitar este punto de acceso?")){E.aps=E.aps.filter(a=>a.id!==sel);sel=null;$("panel").classList.remove("on");guardar();dibujar()}});
+
+$("barra").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b||!E)return;const h=b.dataset.h;
+  if(h==="menu")return menu();
+  if(h==="cable"&&cableAct){if(cableAct.pts.length>1){E.cables.push(cableAct);guardar()}cableAct=null;herr="";dibujar();guia();return}
+  tmp=[];cableAct=null;herr=herr===h?"":h;if(herr!=="punto"){sel=null;$("panel").classList.remove("on")}dibujar();guia()});
+
+function menu(){
+  const cab=E.cables.reduce((t,c)=>t+largo(c.pts)*(E.mpp||0),0);
+  const cnt={};for(const ap of E.aps){const n=modelo(ap).nom;cnt[n]=(cnt[n]||0)+1}
+  $("hTit").firstChild.textContent=E.nombre+" ";
+  $("hCuerpo").innerHTML=`<label>Entorno<select id="mEnt">${ENTORNOS.map(x=>`<option value="${x.id}"${x.id===E.entorno?" selected":""}>${esc(x.nom)}</option>`).join("")}</select></label>
+   <p class="nota">Los árboles, las caravanas y los bungalós frenan mucho el WiFi. El alcance se ajusta solo según el entorno que elijas.</p>
+   <div class="card" style="margin-top:10px;font-size:14px"><b>Material del estudio</b><br>${Object.entries(cnt).map(([n,c])=>`${c} × ${esc(n)}`).join("<br>")||"Sin puntos todavía"}
+   <br>Cable de red exterior: <b>${fmt(cab)} m</b>${cab?` (con un 10 % de margen: <b>${fmt(cab*1.1)} m</b>)`:""}</div>
+   <button class="btn az" id="mImg">📤 Compartir imagen del estudio</button>
+   <button class="btn" id="mEnc">🔍 Ver el estudio entero</button>
+   <button class="btn" id="mCab"${E.cables.length?"":" hidden"}>Quitar el último cable</button>
+   <button class="btn" id="mNom">✏️ Cambiar nombre</button>
+   <button class="btn rojo" id="mBor">Borrar estudio</button>
+   <p class="nota">El alcance es orientativo, para un móvil y con el punto a 3-5 m de altura. Comprueba siempre la señal en el sitio antes de cerrar el presupuesto.</p>`;
+  $("vHoja").classList.add("on");
+  $("mEnt").onchange=()=>{E.entorno=$("mEnt").value;guardar();dibujar();menu()};
+  $("mEnc").onclick=()=>{$("vHoja").classList.remove("on");encajar()};
+  $("mCab").onclick=()=>{E.cables.pop();guardar();dibujar();menu()};
+  $("mNom").onclick=async()=>{const v=await dialogo("Nombre del estudio",E.nombre,true);if(v&&v.trim()){E.nombre=v.trim();$("titulo").textContent=E.nombre;guardar();menu()}};
+  $("mBor").onclick=async()=>{if(await dialogo("¿Borrar este estudio? No se puede deshacer.")){D.estudios=D.estudios.filter(s=>s.id!==E.id);guardar();$("vHoja").classList.remove("on");cerrarEd()}};
+  $("mImg").onclick=exportar}
+async function exportar(){aviso("Preparando la imagen…",8000);
+  try{const k=Math.max(1,E.w/900),pie=Math.round(120*k);
+    let bg="";if(E.img){const u=await urlImg(E.img.id);const b=await (await fetch(u)).blob();bg=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)})}
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${E.w}" height="${E.h}" viewBox="0 0 ${E.w} ${E.h}">${bg?`<image href="${bg}" width="${E.w}" height="${E.h}"/>`:`<rect width="100%" height="100%" fill="#fff"/>`}${svgEstudio(k)}</svg>`;
+    const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+    const c=document.createElement("canvas");c.width=E.w;c.height=E.h+pie;const x=c.getContext("2d");x.fillStyle="#0B1F3A";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+    const cab=E.cables.reduce((t,q)=>t+largo(q.pts)*(E.mpp||0),0);
+    x.fillStyle="#fff";x.font=`800 ${26*k}px -apple-system,Helvetica,Arial`;x.fillText("ALMARA · "+E.nombre,20*k,E.h+36*k);
+    x.font=`600 ${18*k}px -apple-system,Helvetica,Arial`;x.fillStyle="#C9D6E3";
+    x.fillText(`${E.aps.length} puntos de acceso · ${fmt(cab)} m de cable · cobertura orientativa`,20*k,E.h+66*k);
+    let lx=20*k;const ly=E.h+100*k;
+    for(const [t,col] of [["Señal buena","#2E9D5B"],["Aceptable","#F2B705"],["Débil","#E8730C"]]){x.fillStyle=col;x.beginPath();x.arc(lx+7*k,ly-6*k,7*k,0,7);x.fill();lx+=20*k;x.fillStyle="#fff";x.fillText(t,lx,ly);lx+=x.measureText(t).width+26*k}
+    const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.9));const file=new File([blob],(E.nombre||"cobertura").replace(/[^\w\- ]+/g,"")+" - cobertura WiFi.jpg",{type:"image/jpeg"});aviso("");
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:E.nombre}).catch(()=>{});
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
+  }catch(e){aviso("No se ha podido crear la imagen",3000)}}
+
+window.addEventListener("resize",()=>{if(E)encajar()});
+$("bMas").onclick=nuevo;
+cargar();pintarLista();
+Nube.sincronizar(["cobertura"]).then(ch=>{if(ch.length&&!E){cargar();pintarLista()}});
+</script>
+</body>
+</html>
