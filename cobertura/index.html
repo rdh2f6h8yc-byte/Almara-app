@@ -53,17 +53,21 @@ html.ed #ed{display:block}html.ed main{display:none}
 "use strict";
 if(!Nube.requerir())throw new Error("Hay que iniciar sesión");
 const LS="almara-cobertura-v1";
-// Alcance orientativo a un móvil, en campo abierto y con el punto a 3-5 m de altura
-const MODELOS=[
- {id:"eap610o",nom:"TP-Link EAP610-Outdoor (WiFi 6)",r:100,tipo:"omni"},
- {id:"eap225o",nom:"TP-Link EAP225-Outdoor",r:80,tipo:"omni"},
- {id:"uacmesh",nom:"Ubiquiti UniFi AC Mesh",r:90,tipo:"omni"},
- {id:"wavlink",nom:"Wavlink exterior AC1200",r:70,tipo:"omni"},
- {id:"sector90",nom:"Antena sectorial 90°",r:160,tipo:"sector",ang:90},
- {id:"sector60",nom:"Antena sectorial 60°",r:200,tipo:"sector",ang:60},
- {id:"pers",nom:"Personalizado",r:60,tipo:"omni"}];
-const ENTORNOS=[{id:"abierto",nom:"Campo abierto",f:1},{id:"arboles",nom:"Algunos árboles y casetas",f:.75},{id:"denso",nom:"Mucha vegetación o bungalós",f:.55}];
-const ZONAS=[[1,"#E8730C",.20],[.8,"#F2B705",.22],[.5,"#2E9D5B",.26]];
+// Equipos de partida (valores aproximados: se pueden corregir con la ficha técnica de cada equipo)
+// b24/b5: potencia de transmisión (dBm) y ganancia de antena (dBi) en cada banda
+const BASE_EQ=[
+ {id:"eap610o",nom:"TP-Link EAP610-Outdoor",tipo:"omni",ang:360,b24:{tx:20,g:4},b5:{tx:23,g:5}},
+ {id:"eap225o",nom:"TP-Link EAP225-Outdoor",tipo:"omni",ang:360,b24:{tx:20,g:4},b5:{tx:23,g:5}},
+ {id:"uacmesh",nom:"Ubiquiti UniFi AC Mesh",tipo:"omni",ang:360,b24:{tx:20,g:4},b5:{tx:20,g:6}},
+ {id:"wavlink",nom:"Wavlink exterior AC1200",tipo:"omni",ang:360,b24:{tx:20,g:7},b5:{tx:20,g:7}},
+ {id:"sector90",nom:"Antena sectorial 90° (5 GHz)",tipo:"sector",ang:90,b24:null,b5:{tx:23,g:17}},
+ {id:"sector60",nom:"Antena sectorial 60° (5 GHz)",tipo:"sector",ang:60,b24:null,b5:{tx:23,g:19}}];
+// Propagación: pérdida = pérdida a 1 m + 10·n·log10(d) + margen (cuerpo y desvanecimiento)
+const BANDAS={"2.4":{nom:"2,4 GHz",l1:40,eirp:20,movil:16},"5":{nom:"5 GHz",l1:46.4,eirp:30,movil:14}};
+const ENTORNOS=[{id:"abierto",nom:"Campo abierto",n:2.6},{id:"arboles",nom:"Algunos árboles y casetas",n:2.9},{id:"denso",nom:"Mucha vegetación o bungalós",n:3.3}];
+const MARGEN=6;
+// Umbrales de señal en el móvil (bajada) y en el punto de acceso (subida), en dBm
+const ZONAS=[{k:"debil",nom:"Débil",col:"#E8730C",op:.20,baja:-78,sube:-82},{k:"acept",nom:"Aceptable",col:"#F2B705",op:.22,baja:-72,sube:-77},{k:"buena",nom:"Buena",col:"#2E9D5B",op:.26,baja:-67,sube:-72}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -76,8 +80,8 @@ function dialogo(msg,valor,inp){return new Promise(ok=>{const v=$("vDlg"),i=$("d
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cerrar]");if(b)b.closest(".velo").classList.remove("on")});
 
 // ---------- Datos ----------
-let D={estudios:[]},E=null;
-function cargar(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.estudios)D=s}catch(e){}}
+let D={estudios:[],equipos:null},E=null;
+function cargar(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.estudios)D=s}catch(e){}if(!Array.isArray(D.equipos))D.equipos=JSON.parse(JSON.stringify(BASE_EQ))}
 function guardar(){try{if(E)E.act=Date.now();localStorage.setItem(LS,JSON.stringify(D));Nube.marcar("cobertura")}catch(e){aviso("No se ha podido guardar",2500)}}
 const IDB={p:null,
   abrir(){return this.p||(this.p=new Promise((ok,ko)=>{try{const r=indexedDB.open("almara-cobertura",1);r.onupgradeneeded=()=>r.result.createObjectStore("img");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}))},
@@ -123,9 +127,17 @@ async function prepararImg(file){
 
 // ---------- Editor ----------
 let V={s:1,x:0,y:0},herr="",sel=null,tmp=[],cableAct=null;
-const ENT=()=>(ENTORNOS.find(x=>x.id===E.entorno)||ENTORNOS[1]).f;
-const modelo=ap=>MODELOS.find(m=>m.id===ap.modelo)||MODELOS[0];
-const radioM=ap=>(ap.r!=null?ap.r:modelo(ap).r)*ENT();
+const ENT=()=>ENTORNOS.find(x=>x.id===E.entorno)||ENTORNOS[1];
+const modelo=ap=>D.equipos.find(m=>m.id===ap.modelo)||D.equipos[0]||BASE_EQ[0];
+const bandasEq=m=>["2.4","5"].filter(b=>m[b==="2.4"?"b24":"b5"]);
+const bandaAp=ap=>{const bs=bandasEq(modelo(ap));return bs.includes(ap.banda)?ap.banda:(bs[0]||"2.4")};
+// Alcance en metros de cada zona: el menor entre la señal que llega al móvil y la que llega del móvil a la antena
+function alcance(ap){const m=modelo(ap),b=bandaAp(ap),B=BANDAS[b],sp=m[b==="2.4"?"b24":"b5"]||{tx:20,g:3},n=ENT().n;
+  const eirp=Math.min(num(sp.tx)+num(sp.g),B.eirp),out={eirp,b,limita:{}};
+  for(const z of ZONAS){const baja=Math.pow(10,(eirp-B.l1-MARGEN-z.baja)/(10*n)),sube=Math.pow(10,(B.movil+num(sp.g)-B.l1-MARGEN-z.sube)/(10*n));
+    out[z.k]=Math.min(baja,sube);out.limita[z.k]=sube<baja?"sube":"baja"}
+  return out}
+const radioM=ap=>alcance(ap).debil;
 const px=m=>E.mpp?m/E.mpp:0;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const largo=pts=>{let t=0;for(let i=1;i<pts.length;i++)t+=dist(pts[i-1],pts[i]);return t};
@@ -160,10 +172,11 @@ function svgEstudio(k){ // k = 1/escala de pantalla, para que textos y trazos te
   if(!E.img){for(let m=0;m<=E.w*E.mpp+0.1;m+=10){const x=m/E.mpp;h+=`<line x1="${x}" y1="0" x2="${x}" y2="${E.h}" stroke="${m%50?"#e3e9f0":"#c4cfdc"}" stroke-width="${k}"/>`}
     for(let m=0;m<=E.h*E.mpp+0.1;m+=10){const y=m/E.mpp;h+=`<line x1="0" y1="${y}" x2="${E.w}" y2="${y}" stroke="${m%50?"#e3e9f0":"#c4cfdc"}" stroke-width="${k}"/>`}}
   if(E.mpp){
-    for(const [f,col,op] of ZONAS)for(const ap of E.aps){const R=px(radioM(ap))*f;const m=modelo(ap);
-      if(m.tipo==="sector"){const a0=((ap.dir||0)-(m.ang/2)-90)*Math.PI/180,a1=((ap.dir||0)+(m.ang/2)-90)*Math.PI/180,big=m.ang>180?1:0;
-        h+=`<path d="M${ap.x},${ap.y} L${ap.x+R*Math.cos(a0)},${ap.y+R*Math.sin(a0)} A${R},${R} 0 ${big} 1 ${ap.x+R*Math.cos(a1)},${ap.y+R*Math.sin(a1)} Z" fill="${col}" fill-opacity="${op}"/>`}
-      else h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${R}" fill="${col}" fill-opacity="${op}"/>`}
+    const AL=new Map(E.aps.map(ap=>[ap.id,alcance(ap)]));
+    for(const z of ZONAS)for(const ap of E.aps){const R=px(AL.get(ap.id)[z.k]);const m=modelo(ap);
+      if(m.tipo==="sector"){const ang=Math.min(359,num(m.ang)||90),a0=((ap.dir||0)-(ang/2)-90)*Math.PI/180,a1=((ap.dir||0)+(ang/2)-90)*Math.PI/180,big=ang>180?1:0;
+        h+=`<path d="M${ap.x},${ap.y} L${ap.x+R*Math.cos(a0)},${ap.y+R*Math.sin(a0)} A${R},${R} 0 ${big} 1 ${ap.x+R*Math.cos(a1)},${ap.y+R*Math.sin(a1)} Z" fill="${z.col}" fill-opacity="${z.op}"/>`}
+      else h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${R}" fill="${z.col}" fill-opacity="${z.op}"/>`}
     for(const ap of E.aps){const R=px(radioM(ap)),m=modelo(ap);
       if(m.tipo!=="sector")h+=`<circle cx="${ap.x}" cy="${ap.y}" r="${R}" fill="none" stroke="#E8730C" stroke-width="${1.5*k}" stroke-dasharray="${6*k} ${4*k}"/>`}}
   for(const c of E.cables.concat(cableAct?[cableAct]:[])){if(c.pts.length<2)continue;
@@ -215,26 +228,60 @@ async function toque(w,ap){
   if(herr==="cable"){if(!cableAct){cableAct={id:uid(),pts:[ap?{x:ap.x,y:ap.y}:w]}}else cableAct.pts.push(ap?{x:ap.x,y:ap.y}:w);dibujar();guia();return}
   if(ap){sel=ap.id;dibujar();panelAp();return}
   if(herr==="punto"){if(!E.mpp){aviso("Marca antes la escala con ⚖️",2600);return}
-    const ult=E.aps[E.aps.length-1],n={id:uid(),x:w.x,y:w.y,modelo:ult?ult.modelo:MODELOS[0].id,dir:0};E.aps.push(n);sel=n.id;guardar();dibujar();panelAp();return}
+    const ult=E.aps[E.aps.length-1],n={id:uid(),x:w.x,y:w.y,modelo:ult?ult.modelo:(D.equipos[0]||BASE_EQ[0]).id,banda:ult?ult.banda:"2.4",dir:0};E.aps.push(n);sel=n.id;guardar();dibujar();panelAp();return}
   sel=null;$("panel").classList.remove("on");dibujar()}
 
 function panelAp(){const ap=E.aps.find(a=>a.id===sel);if(!ap){$("panel").classList.remove("on");return}
-  const i=E.aps.indexOf(ap)+1,m=modelo(ap),base=ap.r!=null?ap.r:m.r;
+  const i=E.aps.indexOf(ap)+1,m=modelo(ap),bs=bandasEq(m),b=bandaAp(ap),a=alcance(ap);
+  const lim=a.limita.debil==="sube"?"Limita el móvil: su señal no llega bien a la antena.":"Limita la potencia que llega al móvil.";
   $("panel").innerHTML=`<h4>Punto ${i} <button class="x" data-p="cerrar">×</button></h4>
-   <label style="margin:4px 0">Equipo<select data-p="modelo">${MODELOS.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.nom)}</option>`).join("")}</select></label>
-   <label style="margin:6px 0">Alcance en campo abierto: <b data-p="rtx">${fmt(base)} m</b><div class="rng"><input type="range" min="10" max="400" step="5" value="${base}" data-p="r"></div></label>
+   <div class="fila"><label style="margin:2px 0;flex:2">Equipo<select data-p="modelo">${D.equipos.map(x=>`<option value="${x.id}"${x.id===m.id?" selected":""}>${esc(x.nom)}</option>`).join("")}</select></label>
+   <label style="margin:2px 0">Banda<select data-p="banda">${bs.map(x=>`<option value="${x}"${x===b?" selected":""}>${BANDAS[x].nom}</option>`).join("")}</select></label></div>
    ${m.tipo==="sector"?`<label style="margin:6px 0">Orientación: <b data-p="dtx">${ap.dir||0}°</b><div class="rng"><input type="range" min="0" max="355" step="5" value="${ap.dir||0}" data-p="dir"></div></label>`:""}
-   <p class="nota">Con «${esc((ENTORNOS.find(x=>x.id===E.entorno)||{}).nom)}» llega a unos <b>${fmt(radioM(ap))} m</b>. Señal buena hasta la mitad, aceptable hasta el 80 %.</p>
-   <div class="fila2" style="margin-top:6px"><button class="btn" data-p="borrar" style="margin:0;color:var(--rojo)">Quitar punto</button><button class="btn az" data-p="cerrar" style="margin:0">Listo</button></div>`;
+   <div class="nota" style="font-size:13px;color:var(--azul)"><span style="color:#2E9D5B">●</span> Buena hasta <b>${fmt(a.buena)} m</b> · <span style="color:#C99500">●</span> aceptable <b>${fmt(a.acept)} m</b> · <span style="color:#E8730C">●</span> débil <b>${fmt(a.debil)} m</b></div>
+   <p class="nota">Potencia radiada ${fmt(a.eirp)} dBm (máximo legal ${BANDAS[b].eirp} dBm en ${BANDAS[b].nom}). ${lim}</p>
+   <div class="fila2" style="margin-top:6px"><button class="btn" data-p="borrar" style="margin:0;color:var(--rojo)">Quitar</button><button class="btn" data-p="equipo" style="margin:0">Ver equipo</button><button class="btn az" data-p="cerrar" style="margin:0">Listo</button></div>`;
   $("panel").classList.add("on")}
 $("panel").addEventListener("input",e=>{const ap=E&&E.aps.find(a=>a.id===sel);if(!ap)return;const p=e.target.dataset.p;
-  if(p==="r"){ap.r=num(e.target.value);$("panel").querySelector('[data-p="rtx"]').textContent=fmt(ap.r)+" m"}
   if(p==="dir"){ap.dir=num(e.target.value);$("panel").querySelector('[data-p="dtx"]').textContent=ap.dir+"°"}dibujar()});
 $("panel").addEventListener("change",e=>{const ap=E&&E.aps.find(a=>a.id===sel);if(!ap)return;const p=e.target.dataset.p;
-  if(p==="modelo"){ap.modelo=e.target.value;delete ap.r}guardar();dibujar();panelAp()});
+  if(p==="modelo")ap.modelo=e.target.value;if(p==="banda")ap.banda=e.target.value;guardar();dibujar();panelAp()});
 $("panel").addEventListener("click",async e=>{const p=e.target.dataset.p;if(!p)return;
   if(p==="cerrar"){sel=null;$("panel").classList.remove("on");dibujar()}
+  if(p==="equipo"){const ap=E.aps.find(a=>a.id===sel);if(ap)editarEquipo(ap.modelo)}
   if(p==="borrar"&&await dialogo("¿Quitar este punto de acceso?")){E.aps=E.aps.filter(a=>a.id!==sel);sel=null;$("panel").classList.remove("on");guardar();dibujar()}});
+
+// ---------- Equipos (especificaciones) ----------
+function equipos(){
+  $("hTit").firstChild.textContent="Equipos WiFi ";
+  $("hCuerpo").innerHTML=`<p class="nota" style="margin-top:0">El alcance se calcula con la potencia y la ganancia de cada equipo. Revisa los datos con la ficha técnica del fabricante.</p>
+   ${D.equipos.map(m=>`<div class="card est" data-eq="${m.id}"><span class="mini-img">${m.tipo==="sector"?"📶":"📡"}</span><span class="q"><b>${esc(m.nom)}</b><small>${bandasEq(m).map(b=>{const sp=m[b==="2.4"?"b24":"b5"];return`${BANDAS[b].nom}: ${fmt(sp.tx)} dBm + ${fmt(sp.g)} dBi`}).join(" · ")}${m.tipo==="sector"?" · sectorial "+m.ang+"°":""}</small></span><span style="color:var(--gris)">›</span></div>`).join("")}
+   <button class="btn az" id="eqNuevo">＋ Añadir equipo</button><button class="btn" id="eqVolver">‹ Volver</button>`;
+  $("vHoja").classList.add("on");
+  $("hCuerpo").querySelectorAll("[data-eq]").forEach(el=>el.onclick=()=>editarEquipo(el.dataset.eq));
+  $("eqNuevo").onclick=()=>editarEquipo(null);$("eqVolver").onclick=()=>E?menu():$("vHoja").classList.remove("on")}
+function editarEquipo(id){
+  const m=id?D.equipos.find(x=>x.id===id):{id:"eq-"+uid(),nom:"",tipo:"omni",ang:360,b24:{tx:20,g:4},b5:{tx:23,g:5}};if(!m)return;
+  const usado=D.estudios.some(s=>s.aps.some(a=>a.modelo===m.id));
+  const bloq=(b,lab)=>{const sp=m[b];return`<div class="card" style="margin-top:8px"><label style="margin:0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--azul)"><input type="checkbox" id="q${b}" ${sp?"checked":""} style="width:auto;margin:0"> ${lab}</label>
+    <div class="g2"><label>Potencia de transmisión (dBm)<input id="q${b}tx" inputmode="decimal" value="${sp?sp.tx:""}"></label><label>Ganancia de la antena (dBi)<input id="q${b}g" inputmode="decimal" value="${sp?sp.g:""}"></label></div></div>`};
+  $("hTit").firstChild.textContent=(id?"Equipo":"Nuevo equipo")+" ";
+  $("hCuerpo").innerHTML=`<label>Nombre<input id="qNom" value="${esc(m.nom)}" placeholder="Ej: TP-Link EAP650-Outdoor" autocomplete="off"></label>
+   <div class="g2"><label>Tipo de antena<select id="qTipo"><option value="omni"${m.tipo!=="sector"?" selected":""}>Omnidireccional (360°)</option><option value="sector"${m.tipo==="sector"?" selected":""}>Sectorial / direccional</option></select></label>
+   <label>Apertura (°)<input id="qAng" inputmode="numeric" value="${m.tipo==="sector"?m.ang:360}"></label></div>
+   ${bloq("b24","2,4 GHz")}${bloq("b5","5 GHz")}
+   <p class="nota">En la ficha técnica busca «Transmit power» o «Max TX power» (dBm) y «Antenna gain» (dBi) de cada banda. En Europa la potencia radiada se limita a 20 dBm en 2,4 GHz y a 30 dBm en 5 GHz exterior, y la app lo aplica sola.</p>
+   <button class="btn az" id="qOk">Guardar equipo</button>${id&&!usado?`<button class="btn rojo" id="qBor">Borrar equipo</button>`:""}<button class="btn" id="qVolver">‹ Volver a equipos</button>`;
+  $("vHoja").classList.add("on");
+  $("qTipo").onchange=()=>{if($("qTipo").value==="omni")$("qAng").value=360;else if(num($("qAng").value)>=360)$("qAng").value=90};
+  $("qVolver").onclick=equipos;
+  if($("qBor"))$("qBor").onclick=async()=>{if(await dialogo("¿Borrar este equipo?")){D.equipos=D.equipos.filter(x=>x.id!==m.id);guardar();equipos()}};
+  $("qOk").onclick=()=>{const nom=$("qNom").value.trim();if(!nom)return aviso("Ponle un nombre al equipo");
+    const sp=b=>$("q"+b).checked?{tx:num($("q"+b+"tx").value),g:num($("q"+b+"g").value)}:null;
+    const n={...m,nom,tipo:$("qTipo").value,ang:$("qTipo").value==="sector"?Math.max(10,Math.min(350,num($("qAng").value)||90)):360,b24:sp("b24"),b5:sp("b5")};
+    if(!n.b24&&!n.b5)return aviso("Marca al menos una banda");
+    if([n.b24,n.b5].some(x=>x&&(x.tx<0||x.tx>36||x.g<0||x.g>30)))return aviso("Revisa los valores: la potencia suele estar entre 15 y 30 dBm y la ganancia entre 2 y 25 dBi",4000);
+    const k=D.equipos.findIndex(x=>x.id===m.id);if(k>=0)D.equipos[k]=n;else D.equipos.push(n);guardar();if(E)dibujar();if(E&&sel)panelAp();aviso("Equipo guardado");equipos()}}
 
 $("barra").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b||!E)return;const h=b.dataset.h;
   if(h==="menu")return menu();
@@ -243,20 +290,22 @@ $("barra").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(
 
 function menu(){
   const cab=E.cables.reduce((t,c)=>t+largo(c.pts)*(E.mpp||0),0);
-  const cnt={};for(const ap of E.aps){const n=modelo(ap).nom;cnt[n]=(cnt[n]||0)+1}
+  const cnt={};for(const ap of E.aps){const n=modelo(ap).nom+" ("+BANDAS[bandaAp(ap)].nom+")";cnt[n]=(cnt[n]||0)+1}
   $("hTit").firstChild.textContent=E.nombre+" ";
   $("hCuerpo").innerHTML=`<label>Entorno<select id="mEnt">${ENTORNOS.map(x=>`<option value="${x.id}"${x.id===E.entorno?" selected":""}>${esc(x.nom)}</option>`).join("")}</select></label>
-   <p class="nota">Los árboles, las caravanas y los bungalós frenan mucho el WiFi. El alcance se ajusta solo según el entorno que elijas.</p>
+   <p class="nota">Los árboles, las caravanas y los bungalós frenan mucho el WiFi. El alcance se recalcula según el entorno que elijas.</p>
    <div class="card" style="margin-top:10px;font-size:14px"><b>Material del estudio</b><br>${Object.entries(cnt).map(([n,c])=>`${c} × ${esc(n)}`).join("<br>")||"Sin puntos todavía"}
    <br>Cable de red exterior: <b>${fmt(cab)} m</b>${cab?` (con un 10 % de margen: <b>${fmt(cab*1.1)} m</b>)`:""}</div>
+   <button class="btn" id="mEq">📡 Equipos y especificaciones</button>
    <button class="btn az" id="mImg">📤 Compartir imagen del estudio</button>
    <button class="btn" id="mEnc">🔍 Ver el estudio entero</button>
    <button class="btn" id="mCab"${E.cables.length?"":" hidden"}>Quitar el último cable</button>
    <button class="btn" id="mNom">✏️ Cambiar nombre</button>
    <button class="btn rojo" id="mBor">Borrar estudio</button>
-   <p class="nota">El alcance es orientativo, para un móvil y con el punto a 3-5 m de altura. Comprueba siempre la señal en el sitio antes de cerrar el presupuesto.</p>`;
+   <p class="nota">El cálculo supone un móvil normal y la antena a 3-5 m de altura, con visión despejada entre ambos. Comprueba siempre la señal en el sitio antes de cerrar el presupuesto.</p>`;
   $("vHoja").classList.add("on");
   $("mEnt").onchange=()=>{E.entorno=$("mEnt").value;guardar();dibujar();menu()};
+  $("mEq").onclick=equipos;
   $("mEnc").onclick=()=>{$("vHoja").classList.remove("on");encajar()};
   $("mCab").onclick=()=>{E.cables.pop();guardar();dibujar();menu()};
   $("mNom").onclick=async()=>{const v=await dialogo("Nombre del estudio",E.nombre,true);if(v&&v.trim()){E.nombre=v.trim();$("titulo").textContent=E.nombre;guardar();menu()}};
