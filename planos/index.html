@@ -186,6 +186,8 @@ nav button.on{color:#fff;background:rgba(255,255,255,.14)}
   <input id="dIn" style="width:100%;padding:11px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:16px" autocomplete="off">
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="pb" id="dNo">Cancelar</button><button class="pb az" id="dOk">Aceptar</button></div>
 </div></div>
+<div class="velo" id="vSubir"><div class="hoja"><h2>📄 Subir un presupuesto <button class="x" data-cerrar>×</button></h2><div id="subCuerpo"></div></div></div>
+<input type="file" id="fPres" accept="application/pdf,image/*" hidden>
 <div class="velo" id="vIA"><div class="hoja"><h2>✨ Presupuesto con IA <button class="x" data-cerrar>×</button></h2><div id="iaCuerpo"></div></div></div>
 <div class="velo" id="vPart"><div class="hoja"><h2>Partida <button class="x" data-cerrar>×</button></h2><div id="partForm"></div>
   <div class="g2 bots"><button class="pb rojo" id="pfDel">Eliminar</button><button class="pb az" id="pfOk">Guardar</button></div></div></div>
@@ -1048,6 +1050,7 @@ async function refrescarEnlaces(){if(!Nube.sesion()||!PR.lista.some(p=>p.enlace)
 function listaPres(){prCur=null;const tot=p=>calcular(p).total;let h=`<div class="pcont">
   <button class="big az" data-pa="nuevo">＋ Nuevo presupuesto</button>
   <button class="big" data-pa="nuevoIA">✨ Nuevo con IA<small>Cuenta o dicta el trabajo y te propone las partidas con tus tarifas</small></button>
+  <button class="big" data-pa="subir">📄 Subir un presupuesto<small>PDF o foto de un presupuesto ya hecho: la app lo lee y lo guarda con su cliente</small></button>
   <button class="big" data-pa="nuevoPlano">▦ Nuevo desde un plano<small>Cuenta enchufes, luces, líneas y cable del plano y aplica tus tarifas</small></button>
   <h3>Presupuestos guardados</h3>`;
   if(!PR.lista.length)h+=`<p class="vacio">Todavía no hay presupuestos en este móvil.</p>`;
@@ -1056,7 +1059,7 @@ function listaPres(){prCur=null;const tot=p=>calcular(p).total;let h=`<div class
   $("pres").innerHTML=h;$("nomProy").textContent="Presupuestos";$("pres").scrollTop=0}
 function editorPres(){const p=prCur;$("nomProy").textContent=p.numero;const c=p.cliente;
   $("pres").innerHTML=`<div class="pcont">
-  <button class="volver" data-pa="volver">‹ Presupuestos</button>
+  <button class="volver" data-pa="volver">‹ Presupuestos</button>${p.original?`<button class="pb" data-pa="original" style="width:100%;margin:0 0 10px">📎 Ver el documento original</button>`:""}
   <div class="caja"><div class="g2"><label>Número<input data-f="numero" value="${esc(p.numero)}"></label><label>Fecha<input type="date" data-f="fecha" value="${p.fecha}"></label></div>
   <div class="seg"><button data-tipo="particular" class="${p.tipo!=="empresa"?"on":""}">Particular<small>IVA incluido</small></button><button data-tipo="empresa" class="${p.tipo==="empresa"?"on":""}">Empresa<small>IVA desglosado</small></button></div>
   <label>Título<input data-f="titulo" value="${esc(p.titulo)}" placeholder="p. ej. Instalación eléctrica vivienda"></label></div>
@@ -1105,6 +1108,8 @@ $("pres").addEventListener("click",async e=>{
   if(a==="enlace"){enviarEnlace();return}
   if(a==="copiarEnlace"){const u=location.origin+"/p/?c="+prCur.enlace.token;try{await navigator.clipboard.writeText(u);aviso("Enlace copiado",1500)}catch(e){await pedir("Copia el enlace:",u)}return}
   if(a==="nuevoPlano"){abrirImport(true);return}
+  if(a==="subir"){subirPres();return}
+  if(a==="original"){verOriginal(prCur);return}
   if(a==="nuevoIA"){prCur=nuevoPres();editorPres();abrirIA();return}
   if(a==="ia"){abrirIA();return}
   if(a==="volver"){listaPres();return}
@@ -1160,6 +1165,78 @@ function mostrarIA(){const F=filasIA(),res=$("iaRes");let tot=0;
     for(const nt of IAR.notas||[])if(nt&&!p.notas.includes(nt))p.notas.push(nt);
     p.notas=p.notas.filter((x,i,a)=>x.trim()||i<a.length-1);
     guardarPres();$("vIA").classList.remove("on");editorPres();aviso(n+" partida"+(n===1?"":"s")+" añadida"+(n===1?"":"s"),2000)}}
+// ---------- Subir un presupuesto ya hecho (PDF o foto): lo lee la IA (función ia-leer-presupuesto) ----------
+let SUB=null;
+function subirPres(){const f=$("fPres");f.value="";f.onchange=()=>{const file=f.files[0];if(file)prepararSubida(file)};f.click()}
+async function aBase64(blob){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(blob)})}
+async function reducirImagen(file){const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)});
+  const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.88))}
+async function prepararSubida(file){
+  const pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
+  if(!pdf&&!/^image\//.test(file.type)){await avisar("Sube un PDF o una foto del presupuesto.");return}
+  if(file.size>12e6){await avisar("El archivo es demasiado grande (máximo 12 MB).");return}
+  let blob=file;try{if(!pdf)blob=await reducirImagen(file)}catch(e){}
+  SUB={file,blob,tipo:pdf?"application/pdf":"image/jpeg",nombre:file.name,datos:null,cliId:""};pintarSubida();$("vSubir").classList.add("on");leerSubida()}
+function pintarSubida(err){const c=$("subCuerpo"),d=SUB&&SUB.datos;
+  const cls=Nube.clientes().slice().sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||""));
+  let h=`<p class="ayuda" style="margin:0 0 8px">📎 ${esc(SUB.nombre)}</p>`;
+  if(err)h+=`<p class="iaQ">${esc(err)}</p><div class="g2 bots"><button class="pb" id="subOtro">Elegir otro archivo</button><button class="pb az" id="subRe">Reintentar</button></div>`;
+  else if(!d)h+=`<p style="text-align:center;padding:20px 0;font-weight:700">Leyendo el presupuesto…<br><small class="ayuda">Tarda unos segundos</small></p>`;
+  else{const F=filasSub(),tot=F.reduce((t,f)=>t+f.imp,0);
+    h+=`<label>Cliente<select id="subCli" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--azul)"><option value="">${d.cliente&&d.cliente.nombre?"El del documento: "+esc(d.cliente.nombre):"Sin cliente"}</option>${cls.map(x=>`<option value="${esc(x.id)}"${x.id===SUB.cliId?" selected":""}>${esc(x.nombre||"Sin nombre")}${x.localidad?" · "+esc(x.localidad):""}</option>`).join("")}</select></label>
+     <small class="ayuda">${SUB.cliId?"Se asignará a esta ficha de cliente.":"Si el cliente ya está en tus clientes, elígelo aquí para que quede asignado a su ficha."}</small>
+     <div class="g2"><label>Número<input id="subNum" value="${esc(d.numero||siguienteNumero())}"></label><label>Fecha<input type="date" id="subFec" value="${/^\d{4}-\d{2}-\d{2}$/.test(d.fecha||"")?d.fecha:hoy()}"></label></div>
+     <label>Título<input id="subTit" value="${esc(d.titulo||"")}"></label>
+     <h3 style="margin-top:12px">${F.length} partida${F.length===1?"":"s"}</h3><div class="caja" style="padding-top:4px;padding-bottom:4px">`;
+    for(const f of F)h+=`<div class="iaF" style="display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--claro)"><span><b>${esc(f.c)}</b>${f.d?`<small style="display:block;color:var(--gris)">${esc(f.d)}</small>`:""}<small style="display:block;color:var(--gris)">${String(f.q).replace(".",",")} × ${eur(f.unit)}</small></span><span class="imp">${eur(f.imp)}</span></div>`;
+    const docTot=+d.total||0,conIva=tipoSub()==="empresa"?tot*(1+IVA):tot,dif=docTot?Math.abs(docTot-conIva):0;
+    h+=`</div><p style="text-align:right;font-weight:800;margin:6px 2px">Total ${eur(tot)}${tipoSub()==="empresa"?" + IVA":" IVA incl."}</p>`;
+    if(docTot&&dif>1)h+=`<p class="iaQ">El documento pone un total de <b>${eur(docTot)}</b>${tipoSub()==="empresa"?" con IVA":""} y la suma de partidas da otra cifra. Revisa las partidas después de guardarlo.</p>`;
+    if(!d.es_presupuesto)h+=`<p class="iaQ">No parece un presupuesto. Revisa que el archivo sea el correcto.</p>`;
+    h+=`<div class="g2 bots" style="margin-top:12px"><button class="pb" id="subOtro">Otro archivo</button><button class="pb az" id="subOk"${F.length?"":" disabled"}>Guardar presupuesto</button></div>
+     <small class="ayuda">Se guarda como un presupuesto más: después puedes editarlo, enviarlo con enlace o sacar el PDF con tu diseño. El documento original queda adjunto.</small>`}
+  c.innerHTML=h;
+  const o=$("subOtro");if(o)o.onclick=()=>{$("vSubir").classList.remove("on");subirPres()};
+  const re=$("subRe");if(re)re.onclick=()=>{pintarSubida();leerSubida()};
+  const cl=$("subCli");if(cl)cl.onchange=()=>{SUB.cliId=cl.value;pintarSubida()};
+  const ok=$("subOk");if(ok)ok.onclick=guardarSubida}
+function tipoSub(){const c=SUB.cliId&&Nube.clientes().find(x=>x.id===SUB.cliId);if(c)return c.tipo==="empresa"?"empresa":"particular";return SUB.datos&&SUB.datos.cliente_es_empresa?"empresa":"particular"}
+function filasSub(){const d=SUB.datos,iva=(d.iva_porcentaje===0?0:(+d.iva_porcentaje||21))/100,emp=tipoSub()==="empresa";
+  return(d.partidas||[]).filter(x=>x&&x.concepto).map(x=>{const q=Math.round((+x.cantidad||1)*100)/100;let pu=+x.precio_unitario||0;
+    if(!pu&&+x.importe)pu=(+x.importe)/(q||1);const sin=d.precios_con_iva?pu/(1+iva):pu;const p=Math.round(sin*10000)/10000;
+    const unit=emp?p:p*(1+IVA);return{c:String(x.concepto).trim(),d:String(x.descripcion||"").trim(),q,p,unit,imp:unit*q}})}
+async function leerSubida(){
+  if(!navigator.onLine){pintarSubida("Hace falta conexión a internet para leer el presupuesto.");return}
+  try{const archivo=await aBase64(SUB.blob);SUB.datos=await Nube.funcion("ia-leer-presupuesto",{archivo,tipo:SUB.tipo},120000);
+    const d=SUB.datos||{};d.cliente=d.cliente||{};
+    // Si el cliente ya existe en tus clientes (mismo NIF, correo o nombre), se elige solo
+    const n=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+    const cs=Nube.clientes(),c=d.cliente;
+    const m=cs.find(x=>c.nif&&n(x.nif)&&n(x.nif)===n(c.nif))||cs.find(x=>c.email&&n(x.email)===n(c.email))||cs.find(x=>c.nombre&&n(x.nombre)===n(c.nombre));
+    SUB.cliId=m?m.id:"";pintarSubida()}
+  catch(e){pintarSubida(String(e.message||e))}}
+async function guardarSubida(){const d=SUB.datos,F=filasSub();if(!F.length)return;
+  const p=nuevoPres();p.numero=$("subNum").value.trim()||p.numero;p.fecha=$("subFec").value||hoy();p.titulo=$("subTit").value.trim();
+  const c=SUB.cliId&&Nube.clientes().find(x=>x.id===SUB.cliId);
+  if(c){ponerCliente(p,c);const k=d.cliente||{};for(const f of ["nif","direccion","contacto","telefono","email"])if(!p.cliente[f]&&k[f])p.cliente[f]=k[f]}else{const k=d.cliente||{};p.tipo=d.cliente_es_empresa?"empresa":"particular";
+    p.cliente={nombre:k.nombre||"",nif:k.nif||"",direccion:k.direccion||"",contacto:k.contacto||"",telefono:k.telefono||"",email:k.email||""}}
+  p.partidas=F.map(f=>({id:uid(),c:f.c,d:f.d,q:f.q,p:Math.round(f.p*100)/100}));
+  const notas=(d.notas||[]).map(x=>String(x).trim()).filter(Boolean);if(notas.length)p.notas=notas;
+  const fid="pres-orig-"+p.id;p.original={id:fid,nombre:SUB.nombre,tipo:SUB.tipo};
+  try{await guardarOriginal(fid,SUB.blob)}catch(e){}
+  guardarPres();$("vSubir").classList.remove("on");prCur=p;editorPres();aviso("Presupuesto "+p.numero+" guardado",2200);SUB=null}
+// El documento original se guarda en el móvil y en la nube (carpeta de fotos de la app)
+function idbOrig(){return new Promise((ok,ko)=>{const r=indexedDB.open("almara-pres-orig",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+async function guardarOriginal(id,blob){try{const db=await idbOrig();await new Promise((ok,ko)=>{const t=db.transaction("f","readwrite");t.objectStore("f").put(blob,id);t.oncomplete=ok;t.onerror=()=>ko(t.error)})}catch(e){}
+  try{Nube.subirFoto(id,blob)}catch(e){}}
+async function verOriginal(p){if(!p.original)return;aviso("Abriendo…",4000);let b=null;
+  try{const db=await idbOrig();b=await new Promise(ok=>{const q=db.transaction("f").objectStore("f").get(p.original.id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){}
+  if(!b)b=await Nube.bajarFoto(p.original.id).catch(()=>null);aviso("");
+  if(!b){await avisar("No se encuentra el documento original en este móvil ni en la nube.");return}
+  const f=new File([b],p.original.nombre||"presupuesto",{type:p.original.tipo||b.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+  window.open(URL.createObjectURL(f),"_blank")}
 // Hoja: editar partida
 function editarPartida(x,nueva,material){
   const v=$("vPart"),fijo=x.iva!==undefined&&x.iva!==null;
