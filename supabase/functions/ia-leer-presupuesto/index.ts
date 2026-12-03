@@ -73,15 +73,15 @@ Deno.serve(async (req) => {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: Deno.env.get("ANTHROPIC_MODEL") || "claude-sonnet-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         tools: [TOOL],
-        tool_choice: { type: "tool", name: "guardar_presupuesto" },
+        tool_choice: { type: "auto" },
         messages: [{
           role: "user",
           content: [doc, {
             type: "text",
             text: "Es un presupuesto de una empresa instaladora española (Starlink, WiFi, redes, cámaras, electricidad, ICT). " +
-              "Extrae todos sus datos con la herramienta, copiando los conceptos y las cifras tal como aparecen. " +
+              "Extrae todos sus datos llamando OBLIGATORIAMENTE a la herramienta guardar_presupuesto (una sola vez, sin escribir texto aparte), copiando los conceptos y las cifras tal como aparecen. " +
               "Importes en euros con punto decimal. El cliente es a quien va dirigido el presupuesto, no la empresa que lo emite. " +
               "Si una línea no indica cantidad, pon 1.",
           }],
@@ -91,9 +91,16 @@ Deno.serve(async (req) => {
     const t = await r.text();
     if (!r.ok) return json({ error: "La IA ha devuelto un error (" + r.status + "): " + t.slice(0, 200) }, 502);
     const out = JSON.parse(t);
-    const uso = (out.content || []).find((c: { type: string }) => c.type === "tool_use");
-    if (!uso) return json({ error: "La IA no ha devuelto datos" }, 502);
-    return json(uso.input);
+    const bloques = (out.content || []) as { type: string; input?: unknown; text?: string }[];
+    const uso = bloques.find((c) => c.type === "tool_use");
+    if (uso) return json(uso.input);
+    // Por si el modelo responde en texto: buscar el JSON dentro
+    const texto = bloques.filter((c) => c.type === "text").map((c) => c.text || "").join("\n");
+    const i = texto.indexOf("{"), f = texto.lastIndexOf("}");
+    if (i >= 0 && f > i) {
+      try { return json(JSON.parse(texto.slice(i, f + 1))); } catch (_) { /* sigue */ }
+    }
+    return json({ error: "La IA no ha devuelto datos. Prueba otra vez." }, 502);
   } catch (e) {
     return json({ error: "No se ha podido leer: " + ((e as Error).message || e) }, 500);
   }
