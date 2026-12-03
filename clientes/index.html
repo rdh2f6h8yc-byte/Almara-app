@@ -321,7 +321,7 @@ function formTrabajo(t){const n=!t;t=t||{fecha:hoy(),clase:"Instalación",cat:"S
   <label>Fotos</label><div class="fotos" id="tFotos"></div>
   <button class="btn" id="tAddF">📷 Añadir fotos</button><input type="file" id="tFile" accept="image/*" multiple hidden>
   <label style="margin-top:14px">Conformidad del cliente</label><div id="tFirma"></div>
-  <button class="btn az" id="tOk">Guardar parte</button><button class="btn" id="tPdf">📄 Guardar y crear PDF</button>${n?"":`<button class="btn rojo" id="tDel">Eliminar parte</button>`}`);
+  <button class="btn az" id="tOk">Guardar parte</button><button class="btn" id="tEnv">📤 Enviar al cliente</button>${t.enviado?`<small style="display:block;text-align:center;color:var(--gris);margin:-4px 0 8px">Enviado el ${fES(t.enviado.slice(0,10))}</small>`:""}<button class="btn" id="tPdf">📄 Guardar y crear PDF</button>${n?"":`<button class="btn rojo" id="tDel">Eliminar parte</button>`}`);
   const pf=()=>{$("tFotos").innerHTML=fotosTmp.map(f=>`<img data-foto="${f}" alt="">`).join("");pintarFotos()};pf();
   const pm=()=>{$("tMat").innerHTML=matTmp.length?matTmp.map((m,i)=>`<div class="mat"><input data-mq="${i}" inputmode="decimal" value="${esc(m.q)}" placeholder="Cant."><input data-mc="${i}" value="${esc(m.c)}" placeholder="Material" list="listaMat"><button data-mx="${i}">✕</button></div>`).join(""):`<small style="color:var(--gris)">Sin material apuntado.</small>`};pm();
   $("tMat").oninput=e=>{const x=e.target;if(x.dataset.mq)matTmp[x.dataset.mq].q=x.value;if(x.dataset.mc)matTmp[x.dataset.mc].c=x.value};
@@ -340,6 +340,13 @@ function formTrabajo(t){const n=!t;t=t||{fecha:hoy(),clase:"Instalación",cat:"S
   $("tPdf").onclick=async()=>{guardarT();aviso("Creando PDF…",8000);try{const b=await pdfParte(cur,t);aviso("");
       await compartir(new File([b],("Parte_"+t.numero+"_"+cur.nombre).replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"_")+".pdf",{type:"application/pdf"}))}catch(err){aviso("");await avisar("No se ha podido crear el PDF")}
     cerrarForm();pintar()};
+  $("tEnv").onclick=async()=>{guardarT();aviso("Preparando el parte…",8000);let f;
+    try{const b=await pdfParte(cur,t);f=new File([b],("Parte_"+t.numero+"_"+cur.nombre).replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"_")+".pdf",{type:"application/pdf"})}catch(err){aviso("");await avisar("No se ha podido crear el PDF");return}aviso("");
+    const nom=(cur.contacto||cur.nombre||"").split(" ")[0],E=empresa();
+    const txt=`Hola${nom?" "+nom:""}, te envío el parte de trabajo ${t.numero} de ${E.marca} del ${fES(t.fecha)}${t.cat?" ("+t.cat+")":""}.${t.estado==="pendiente"&&t.obs?"\nQueda pendiente: "+t.obs:""}\nCualquier duda, me dices. Gracias.\n${E.telefono||""}`.trim();
+    const marcar=()=>{t.enviado=new Date().toISOString();tocar(cur)};
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Parte "+t.numero,text:txt});marcar();cerrarForm();pintar();aviso("Parte enviado");return}}catch(e){if(e.name==="AbortError")return}
+    await compartir(f);try{await navigator.clipboard.writeText(txt)}catch(e){}marcar();cerrarForm();pintar();aviso("PDF descargado y mensaje copiado",3500)};
   if(!n)$("tDel").onclick=async()=>{if(!await confirmar("¿Eliminar este parte y sus fotos?"))return;descontarMaterial(t.material,[],"Parte eliminado "+(t.numero||""));for(const f of t.fotos||[]){IDB.del(f).catch(()=>{});Nube.borrarFoto(f)}cur.trabajos=cur.trabajos.filter(x=>x!==t);tocar(cur);cerrarForm();pintar()}}
 // Material de la furgoneta: lo apuntado en el parte se descuenta del stock (y se devuelve si se quita)
 function materialFurgo(){try{const m=JSON.parse(localStorage.getItem("almara-material-v1"));if(m&&m.items)return{movs:[],inventarios:[],...m}}catch(e){}return{items:[],movs:[],inventarios:[]}}
@@ -409,7 +416,7 @@ function pintarPartes(){$("titulo").textContent="Partes de trabajo";const L=todo
   if(!L.length)h+=`<div class="vacio">No hay partes${filtroP==="todos"?" todavía":" con ese filtro"}.</div>`;
   for(const {c,t} of L)h+=`<div class="card trab" data-pc="${c.id}" data-pt="${t.id}"><div class="top"><b>${esc(c.nombre)}</b><small>${fES(t.fecha)}</small></div>
     <small>${esc(t.numero||"Sin número")} · ${esc(t.clase)} · ${esc(t.cat)}</small>${t.desc?`<div style="font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.desc)}</div>`:""}
-    <div>${t.estado==="pendiente"?`<span class="tag n">Pendiente</span>`:`<span class="tag v">Terminado</span>`}${t.firmaCli?`<span class="tag a">Firmado</span>`:`<span class="tag">Sin firmar</span>`}${(t.fotos||[]).length?`<span class="tag">📷 ${t.fotos.length}</span>`:""}</div></div>`;
+    <div>${t.estado==="pendiente"?`<span class="tag n">Pendiente</span>`:`<span class="tag v">Terminado</span>`}${t.firmaCli?`<span class="tag a">Firmado</span>`:`<span class="tag">Sin firmar</span>`}${t.enviado?`<span class="tag v">Enviado</span>`:""}${(t.fotos||[]).length?`<span class="tag">📷 ${t.fotos.length}</span>`:""}</div></div>`;
   $("main").innerHTML=h}
 function elegirClienteParte(){const pinta=q=>{q=(q||"").toLowerCase();const L=db.clientes.filter(c=>!q||[c.nombre,c.localidad,c.tel].join(" ").toLowerCase().includes(q)).sort((a,b)=>(b.act||"").localeCompare(a.act||""));
     $("pcLista").innerHTML=L.map(c=>`<div class="card cli" data-pcli="${c.id}"><div class="av" style="background:${color(c.nombre)}">${esc(iniciales(c.nombre))}</div><div class="q"><b>${esc(c.nombre)}</b><small>${esc([c.localidad,c.tel].filter(Boolean).join(" · ")||"—")}</small></div></div>`).join("")||`<div class="vacio">Ningún cliente.</div>`};
