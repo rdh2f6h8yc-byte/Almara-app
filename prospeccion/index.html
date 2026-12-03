@@ -51,7 +51,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const ESTADOS=["Sin contactar","Borrador en Gmail","Contactado","Respondió","Interesado","Presupuesto enviado","Cliente","Descartado"];
 const EST_TAG={"Sin contactar":"","Borrador en Gmail":"a","Contactado":"a","Respondió":"n","Interesado":"n","Presupuesto enviado":"a","Cliente":"v","Descartado":"r"};
-const SEG_TAG={"Rural":"v","Naves y polígonos":"a"};
+const SEG_TAG={"Rural":"v","Naves y polígonos":"a","Electricistas":"n"};
 let L=[],actualizado="",filtroEst="",filtroSeg="",filtroProv="",busq="",vista="";
 const porId=id=>L.find(e=>e.id===id);
 function fecha(f){if(!f)return "";const d=new Date(f+"T12:00:00");return isNaN(d)?f:d.toLocaleDateString("es-ES")}
