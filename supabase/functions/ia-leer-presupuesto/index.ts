@@ -59,8 +59,17 @@ const TOOL = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
-  const key = Deno.env.get("ANTHROPIC_API_KEY");
+  const env = (k: string) => (Deno.env.get(k) || "").replace(/\s+/g, "").replace(/^["']+|["']+$/g, "");
+  const key = env("ANTHROPIC_API_KEY");
   if (!key) return json({ error: "Falta el secreto ANTHROPIC_API_KEY en Supabase" }, 500);
+  // Solo tú y tu equipo activo (como ia-presupuesto)
+  const auth = req.headers.get("authorization") || "";
+  const pr = await fetch(env("SUPABASE_URL") + "/rest/v1/rpc/mi_perfil", {
+    method: "POST", body: "{}",
+    headers: { authorization: auth, apikey: env("SUPABASE_ANON_KEY"), "content-type": "application/json" },
+  });
+  const perfil = pr.ok ? await pr.json() : null;
+  if (!perfil || !["admin", "tecnico"].includes(perfil.rol)) return json({ error: "No autorizado" }, 401);
   try {
     const { archivo, tipo } = await req.json();
     if (!archivo || !tipo) return json({ error: "No llega el documento" }, 400);
@@ -72,7 +81,7 @@ Deno.serve(async (req) => {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: Deno.env.get("ANTHROPIC_MODEL") || "claude-sonnet-5-5",
+        model: "claude-sonnet-5-5",
         max_tokens: 16000,
         tools: [TOOL],
         tool_choice: { type: "auto" },
