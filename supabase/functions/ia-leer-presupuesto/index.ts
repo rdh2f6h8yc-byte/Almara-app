@@ -1,8 +1,7 @@
 // ALMARA · Lee un presupuesto (PDF o foto) con Claude y devuelve sus datos para guardarlo en la app.
 // Secretos en Supabase (Edge Functions → Secrets):
 //   ANTHROPIC_API_KEY  (obligatorio, el mismo que usa ia-presupuesto)
-//   ANTHROPIC_MODEL    (opcional, por defecto claude-sonnet-5-5)
-// Se despliega con «Verify JWT» activado: solo la puede usar quien ha iniciado sesión en la app.
+// Se despliega con «Verify JWT» activado y además comprueba mi_perfil: solo admin o técnico de la app.
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
