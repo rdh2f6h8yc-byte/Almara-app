@@ -71,7 +71,7 @@ async function pintar(){
   const [d0,d1]=rango(),en=f=>f&&f>=d0&&f<=d1;
   const partes=[];for(const c of cl)for(const t of c.trabajos||[])partes.push({c,t,imp:parseFloat(String(t.importe||"").replace(",","."))||0});
   const P=partes.filter(p=>en(p.t.fecha)),fact=P.reduce((s,p)=>s+p.imp,0),conImp=P.filter(p=>p.imp>0);
-  const PR=pr.filter(p=>en(p.fecha)),acept=PR.filter(p=>p.enlace&&p.enlace.estado==="aceptado"),env=PR.filter(p=>p.enlace),rech=PR.filter(p=>p.enlace&&p.enlace.estado==="rechazado");
+  const PR=pr.filter(p=>en(p.fecha)),impPR=PR.reduce((s,p)=>s+totalPres(p).total,0),acept=PR.filter(p=>p.enlace&&p.enlace.estado==="aceptado"),env=PR.filter(p=>p.enlace),rech=PR.filter(p=>p.enlace&&p.enlace.estado==="rechazado");
   const nuevos=cl.filter(c=>en(c.creado)),CT=ct.filter(c=>en(String(c.creado).slice(0,10))),ctCli=CT.filter(c=>c.estado==="cliente");
   const mant=cl.filter(c=>c.mant&&c.mant.activo),cuota=mant.reduce((s,c)=>s+(parseFloat(String(c.mant.cuota||"").replace(",","."))||0),0);
   const etq={"12m":"Últimos 12 meses","ano":"Este año","todo":"Desde el principio"}[periodo];
@@ -79,18 +79,22 @@ async function pintar(){
   ${hayEq?`<div class="chips">${[["todos","Todo el equipo"]].concat(EQ.miembros.map(m=>[m.user_id,m.nombre+(m.rol==="baja"?" (baja)":"")])).map(([k,l])=>`<button data-per="${esc(k)}" class="${persona===k?"on":""}">${esc(l)}</button>`).join("")}</div>`:""}
   <div class="kpis">
     <div class="kpi"><small>Importe en partes</small><b>${eur(fact,0)}</b><span>${P.length} parte${P.length===1?"":"s"}${conImp.length?" · media "+eur(fact/conImp.length,0):""}</span></div>
-    <div class="kpi"><small>Presupuestos</small><b>${PR.length}</b><span>${eur(PR.reduce((s,p)=>s+totalPres(p).total,0),0)} presupuestado</span></div>
-    <div class="kpi"><small>Aceptados online</small><b>${acept.length}${env.length?` <span style="display:inline;font-size:14px">de ${env.length}</span>`:""}</b><span>${env.length?Math.round(acept.length/env.length*100)+" % de los enviados"+(rech.length?" · "+rech.length+" rechazados":""):"Envía presupuestos por enlace"}</span></div>
+    <div class="kpi"><small>Importe presupuestado</small><b>${eur(impPR,0)}</b><span>${PR.length} presupuesto${PR.length===1?"":"s"}${PR.length?" · media "+eur(impPR/PR.length,0):""} · con IVA</span></div>
+    <div class="kpi"><small>Aceptados online</small><b>${acept.length}${env.length?` <span style="display:inline;font-size:14px">de ${env.length}</span>`:""}</b><span>${acept.length?eur(acept.reduce((s,p)=>s+totalPres(p).total,0),0)+" aceptado · ":""}${env.length?Math.round(acept.length/env.length*100)+" % de los enviados"+(rech.length?" · "+rech.length+" rechazados":""):"Envía presupuestos por enlace"}</span></div>
     <div class="kpi"><small>Clientes nuevos</small><b>${nuevos.length}</b><span>${cl.length} en total</span></div>
     <div class="kpi"><small>Contactos web</small><b>${CT.length}</b><span>${CT.length?Math.round(ctCli.length/CT.length*100)+" % pasados a cliente":"Aún no han llegado"}</span></div>
     <div class="kpi"><small>Mantenimientos</small><b>${mant.length}</b><span>${cuota?eur(cuota)+" / mes + IVA":"Sin cuotas apuntadas"}</span></div>
   </div>`;
   // Por técnico
   if(hayEq&&persona==="todos"){const T=porMiembro.map(({m,d})=>{let v=0,n=0;for(const c of d.c)for(const t of c.trabajos||[])if(en(t.fecha)){v+=parseFloat(String(t.importe||"").replace(",","."))||0;n++}return{l:m.nombre,v,n}}).sort((a,b)=>b.v-a.v);
-    h+=`<h3>Equipo</h3><div class="graf"><h4>Importe en partes por persona</h4><p class="sub">${etq}</p>${barras(T,v=>eur(v,0))}${tabla(T.map(t=>({l:t.l+" ("+t.n+" partes)",v:t.v})),v=>eur(v))}</div>`}
+    h+=`<h3>Equipo</h3><div class="graf"><h4>Importe en partes por persona</h4><p class="sub">${etq}</p>${barras(T,v=>eur(v,0))}${tabla(T.map(t=>({l:t.l+" ("+t.n+" partes)",v:t.v})),v=>eur(v))}</div>`;
+    const TP2=porMiembro.map(({m,d})=>{const L=d.p.filter(p=>en(p.fecha));return{l:m.nombre,v:L.reduce((s,p)=>s+totalPres(p).total,0),n:L.length}}).sort((a,b)=>b.v-a.v);
+    h+=`<div class="graf"><h4>Importe presupuestado por persona</h4><p class="sub">${etq} · con IVA</p>${barras(TP2,v=>eur(v,0))}${tabla(TP2.map(t=>({l:t.l+" ("+t.n+" presupuestos)",v:t.v})),v=>eur(v))}</div>`}
   // Por mes
   const M=meses().map(m=>({k:m,l:MES[+m.slice(5)-1]+" "+m.slice(0,4),v:partes.filter(p=>String(p.t.fecha).slice(0,7)===m).reduce((s,p)=>s+p.imp,0)}));
   h+=`<h3>Por meses</h3><div class="graf"><h4>Importe de los partes por mes</h4><p class="sub">${periodo==="todo"?"Últimos 12 meses":etq}</p>${columnas("Importe por mes",M,(v,c)=>c?eurC(v):eur(v))}${tabla(M,v=>eur(v))}<div class="tip"></div></div>`;
+  const IM=meses().map(m=>({k:m,l:MES[+m.slice(5)-1]+" "+m.slice(0,4),v:pr.filter(p=>String(p.fecha).slice(0,7)===m).reduce((s,p)=>s+totalPres(p).total,0)}));
+  h+=`<div class="graf"><h4>Importe presupuestado por mes</h4><p class="sub">Total de los presupuestos hechos, con IVA</p>${columnas("Presupuestado por mes",IM,(v,c)=>c?eurC(v):eur(v))}${tabla(IM,v=>eur(v))}<div class="tip"></div></div>`;
   const PM=meses().map(m=>({k:m,l:MES[+m.slice(5)-1]+" "+m.slice(0,4),v:pr.filter(p=>String(p.fecha).slice(0,7)===m).length}));
   h+=`<div class="graf"><h4>Presupuestos hechos por mes</h4><p class="sub">Número de presupuestos</p>${columnas("Presupuestos por mes",PM,v=>String(Math.round(v)),true)}${tabla(PM,v=>String(v))}<div class="tip"></div></div>`;
   // Por servicio
@@ -109,7 +113,7 @@ async function pintar(){
   // Mejores clientes
   const porCli={};for(const p of P)porCli[p.c.nombre]=(porCli[p.c.nombre]||0)+p.imp;const TC=Object.entries(porCli).map(([l,v])=>({l,v})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
   if(TC.length)h+=`<h3>Mejores clientes</h3><div class="graf"><h4>Por importe en partes</h4><p class="sub">${etq}</p>${barras(TC,v=>eur(v,0))}</div>`;
-  h+=`<p class="nota">Las cifras salen del importe que apuntas en cada parte de trabajo y de los presupuestos guardados. Para que sean fiables, pon el importe en todos los partes.</p>`;
+  h+=`<p class="nota">Las cifras salen del importe que apuntas en cada parte de trabajo y de los presupuestos guardados (importes de presupuestos con IVA, igual que en el PDF). Para que sean fiables, pon el importe en todos los partes.</p>`;
   $("main").innerHTML=h}
 $("main").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){periodo=b.dataset.p;pintar()}const q=e.target.closest("[data-per]");if(q){persona=q.dataset.per;pintar()}});
 // Tooltip al tocar o pasar por una columna
