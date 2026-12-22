@@ -13,13 +13,13 @@ const EXTRAS_DEF = [
 let db = {partes:[]}, vista = "lista", cur = null, fase = 1, firmaTarget = null;
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&","<":"<",">":">",'"':"""}[c]));
+const esc = s => String(s??"").replace(/&/g,"&"+"amp;").replace(/</g,"&"+"lt;").replace(/>/g,"&"+"gt;").replace(/"/g,"&"+"quot;");
 const hoy = () => new Date().toISOString().slice(0,10);
 const ahora = () => {
   const d = new Date();
   return d.toISOString().slice(0,10) + "T" + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
 };
-const fES = f => { if(!f) return ""; const [a,m,d] = f.split("T")[0].split("-"); return `${d}/${m}/${a}`; };
+const fES = f => { if(!f) return ""; const [a,m,d] = f.split("T")[0].split("-"); return d+"/"+m+"/"+a; };
 const aviso = (t,ms) => { const a=$("aviso"); if(!t){a.style.display="none";return} a.textContent=t; a.style.display="block"; clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.style.display="none",ms||2000); };
 
 function cargar(){ try{ const s=localStorage.getItem(LS); if(s) db=JSON.parse(s); }catch(e){} if(!db.partes) db.partes=[]; }
@@ -75,22 +75,18 @@ function pintarLista(){
   const L = db.partes.slice().sort((a,b)=>(b.actualizado||"").localeCompare(a.actualizado||""));
   let h = "";
   if(!L.length){
-    h = `<div class="vacio">Todavía no hay partes Starlink.<br><br>Pulsa <b>＋ Nuevo parte</b> para empezar una instalación.</div>`;
+    h = "<div class=\"vacio\">Todavía no hay partes Starlink.<br><br>Pulsa <b>＋ Nuevo parte</b> para empezar una instalación.</div>";
   } else {
     const grupos = {borrador:"Borradores", en_curso:"En curso", finalizado:"Finalizados"};
     for(const est of ["borrador","en_curso","finalizado"]){
       const g = L.filter(p=>p.estado===est);
       if(!g.length) continue;
-      h += `<h3>${grupos[est]} · ${g.length}</h3>`;
+      h += "<h3>"+grupos[est]+" · "+g.length+"</h3>";
       for(const p of g){
         const pct = progreso(p);
         const tag = est==="finalizado"?"v":est==="en_curso"?"a":"n";
-        h += `<div class="card" data-id="${p.id}" style="cursor:pointer">
-          <div class="top"><div>
-            <b>${esc(p.cliente.nombre||"Sin cliente")}</b>
-            <small>${esc(p.cliente.orderId||"")} · ${fES(p.creado)} · ${pct}%</small>
-          </div><span class="tag ${tag}">${est==="borrador"?"Borrador":est==="en_curso"?"En curso":"Finalizado"}</span></div>
-        </div>`;
+        const label = est==="borrador"?"Borrador":est==="en_curso"?"En curso":"Finalizado";
+        h += "<div class=\"card\" data-id=\""+p.id+"\" style=\"cursor:pointer\"><div class=\"top\"><div><b>"+esc(p.cliente.nombre||"Sin cliente")+"</b><small>"+esc(p.cliente.orderId||"")+" · "+fES(p.creado)+" · "+pct+"%</small></div><span class=\"tag "+tag+"\">"+label+"</span></div></div>";
       }
     }
   }
